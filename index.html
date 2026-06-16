@@ -1,0 +1,2547 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Splot Arkanów — Prawo Autorskie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#08060f;--abyss:#100a1e;--panel:#150d27;--panel-2:#1b1133;
+  --cyan:#35e7d4;--cyan-dim:#1f8f86;--magenta:#ff3d9a;--magenta-dim:#a82666;
+  --gold:#d4a857;--gold-bright:#f0cd82;--ember:#ff7a45;--parch:#cdc4e0;--parch-dim:#8a82a3;
+  --line:rgba(212,168,87,.22);--line-cy:rgba(53,231,212,.28);
+  --font-display:'Cinzel',serif;--font-body:'Spectral',Georgia,serif;--font-mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--void);color:var(--parch);line-height:1.65;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bgfx::before{content:"";position:absolute;inset:-20%;
+  background:radial-gradient(closest-side at 20% 18%,rgba(53,231,212,.10),transparent 70%),
+  radial-gradient(closest-side at 82% 28%,rgba(255,61,154,.10),transparent 70%),
+  radial-gradient(closest-side at 55% 88%,rgba(212,168,87,.08),transparent 72%)}
+.bgfx::after{content:"";position:absolute;inset:0;opacity:.5;
+  background-image:linear-gradient(rgba(212,168,87,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(53,231,212,.04) 1px,transparent 1px);
+  background-size:46px 46px,46px 46px;mask-image:radial-gradient(ellipse 90% 70% at 50% 30%,#000 30%,transparent 85%)}
+.scan{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.32;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.25) 3px 4px);mix-blend-mode:multiply}
+.wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 20px}
+
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);
+  background:linear-gradient(180deg,rgba(8,6,15,.94),rgba(8,6,15,.72));border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:16px;padding:12px 20px;max-width:1180px;margin:0 auto;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.crest{width:38px;height:38px;flex:none}
+.brand h1{font-family:var(--font-display);font-weight:700;font-size:clamp(15px,2.4vw,20px);letter-spacing:.06em;color:var(--gold-bright);line-height:1;text-shadow:0 0 14px rgba(212,168,87,.35)}
+.brand .sub{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.34em;color:var(--cyan);text-transform:uppercase;margin-top:3px;opacity:.85}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.tab{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--parch-dim);background:none;border:1px solid transparent;padding:8px 12px;cursor:pointer;border-radius:3px;transition:.18s;white-space:nowrap}
+.tab:hover{color:var(--cyan);border-color:var(--line-cy);background:rgba(53,231,212,.05)}
+.tab.active{color:var(--void);background:linear-gradient(135deg,var(--cyan),var(--gold-bright));border-color:transparent;box-shadow:0 0 18px rgba(53,231,212,.4);font-weight:700}
+
+.view{display:none;padding:34px 0 90px;animation:fade .45s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.eyebrow::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,var(--cyan),transparent)}
+.shead{font-family:var(--font-display);font-weight:700;font-size:clamp(24px,4vw,38px);color:var(--gold-bright);letter-spacing:.02em;line-height:1.1;text-shadow:0 0 22px rgba(212,168,87,.3)}
+.intro{max-width:64ch;color:var(--parch-dim);margin-top:10px;font-size:16.5px}
+.intro em{color:var(--parch);font-style:italic}
+
+/* ===== HOME ===== */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:18px 0 30px}
+.hero-copy .kicker{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--magenta);margin-bottom:14px}
+.hero-copy h2{font-family:var(--font-display);font-weight:800;font-size:clamp(32px,5.8vw,58px);line-height:.98;color:var(--gold-bright);letter-spacing:.01em;text-shadow:0 0 30px rgba(212,168,87,.35)}
+.hero-copy h2 .neon{display:block;font-size:.5em;letter-spacing:.14em;color:var(--cyan);margin-top:8px;text-shadow:0 0 22px rgba(53,231,212,.5)}
+.hero-copy p{max-width:50ch;color:var(--parch-dim);margin:20px 0 24px;font-size:16.5px}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.btn{font-family:var(--font-mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;padding:13px 22px;cursor:pointer;border-radius:3px;transition:.2s;font-weight:700;border:1px solid}
+.btn.primary{color:var(--void);background:linear-gradient(135deg,var(--cyan),var(--gold-bright));border-color:transparent;box-shadow:0 0 22px rgba(53,231,212,.35)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 6px 30px rgba(53,231,212,.5)}
+.btn.ghost{color:var(--gold);background:rgba(212,168,87,.05);border-color:var(--line)}
+.btn.ghost:hover{color:var(--gold-bright);border-color:var(--gold);background:rgba(212,168,87,.1)}
+
+/* interactive wheel */
+.wheel-wrap{position:relative;display:flex;flex-direction:column;align-items:center}
+.wheel-stage{position:relative;width:min(380px,84vw);aspect-ratio:1}
+.wheel-deco{position:absolute;inset:0;pointer-events:none;filter:drop-shadow(0 0 26px rgba(53,231,212,.22))}
+.rot-slow{transform-origin:center;animation:spin 70s linear infinite}
+.rot-med{transform-origin:center;animation:spin 40s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wheel{position:absolute;inset:0;z-index:3}
+.seg{cursor:pointer;transition:.18s;fill:rgba(27,17,51,.55);stroke:var(--line);stroke-width:1}
+.seg:hover{fill:rgba(53,231,212,.14);stroke:var(--cyan)}
+.seg.on{fill:rgba(53,231,212,.2);stroke:var(--gold-bright);stroke-width:1.6}
+.seg-label{font-family:var(--font-mono);font-size:10px;fill:var(--parch-dim);pointer-events:none;letter-spacing:.02em}
+.seg.on+.seg-label,.seg:hover+.seg-label{fill:var(--cyan)}
+.wheel-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46%;aspect-ratio:1;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  background:radial-gradient(closest-side,#13243a,#0a0a16);border:1px solid var(--line-cy);box-shadow:0 0 30px rgba(53,231,212,.2) inset;z-index:4;pointer-events:none;padding:8px}
+.wheel-core .val{font-family:var(--font-display);font-weight:800;font-size:clamp(30px,8vw,44px);line-height:.9;
+  background:linear-gradient(135deg,var(--cyan),var(--gold-bright));-webkit-background-clip:text;background-clip:text;color:transparent}
+.wheel-core .unit{font-family:var(--font-mono);font-size:11px;color:var(--cyan);letter-spacing:.18em;margin-top:2px}
+.wheel-core .lab{font-family:var(--font-mono);font-size:9.5px;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-top:6px;line-height:1.3}
+.readout{margin-top:18px;max-width:380px;text-align:center;min-height:48px;border:1px solid var(--line);border-radius:8px;padding:12px 16px;background:rgba(16,10,30,.5);font-size:14px;color:var(--parch)}
+.readout b{color:var(--gold-bright)}
+.wheel-hint{font-family:var(--font-mono);font-size:10px;color:var(--parch-dim);letter-spacing:.16em;text-transform:uppercase;margin-top:12px;display:flex;gap:14px;align-items:center}
+.wheel-hint button{font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--magenta);background:rgba(255,61,154,.08);border:1px solid var(--magenta-dim);padding:6px 12px;border-radius:20px;cursor:pointer;transition:.18s}
+.wheel-hint button:hover{background:rgba(255,61,154,.16);color:#ffd0e6}
+
+/* countdown */
+.timer{margin-top:26px;border:1px solid var(--line);background:rgba(21,13,39,.5);border-radius:6px;padding:16px 18px;position:relative;overflow:hidden}
+.timer::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--magenta),var(--cyan))}
+.timer .lab{font-family:var(--font-mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--magenta)}
+.clock{display:flex;gap:18px;margin-top:8px;font-family:var(--font-mono);flex-wrap:wrap}
+.clock .u{text-align:center}
+.clock .u b{display:block;font-size:30px;color:var(--gold-bright);font-weight:700;line-height:1;text-shadow:0 0 16px rgba(212,168,87,.4)}
+.clock .u span{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--parch-dim)}
+.timer .when{font-family:var(--font-mono);font-size:11px;color:var(--cyan);margin-top:10px}
+
+/* ESENCJA block */
+.section-divider{display:flex;align-items:center;gap:16px;margin:46px 0 22px}
+.section-divider .ttl{font-family:var(--font-display);font-size:clamp(20px,3.4vw,30px);color:var(--gold-bright);letter-spacing:.02em;white-space:nowrap}
+.section-divider .tag{font-family:var(--font-mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--cyan)}
+.section-divider .ln{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.ess-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:20px}
+.panel{border:1px solid var(--line);border-radius:10px;background:linear-gradient(180deg,rgba(21,13,39,.55),rgba(16,10,30,.55));padding:22px;position:relative;overflow:hidden}
+.panel .ph{font-family:var(--font-mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--magenta);margin-bottom:4px}
+.panel .pt2{font-family:var(--font-display);font-size:19px;color:var(--gold-bright);margin-bottom:16px}
+
+/* duration bars */
+.durbar{margin:12px 0}
+.durbar .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+.durbar .nm{font-size:14.5px;color:var(--parch)}
+.durbar .nm small{display:block;font-family:var(--font-mono);font-size:10px;color:var(--parch-dim);letter-spacing:.04em}
+.durbar .yr{font-family:var(--font-display);font-weight:700;font-size:17px;color:var(--cyan)}
+.durbar .track{height:12px;border-radius:7px;background:rgba(255,255,255,.05);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.04)}
+.durbar .fill{height:100%;width:0;border-radius:7px;transition:width 1.1s cubic-bezier(.2,.8,.2,1);
+  background:linear-gradient(90deg,var(--cyan-dim),var(--cyan))}
+.durbar.hi .fill{background:linear-gradient(90deg,var(--gold),var(--gold-bright))}
+.durbar.mark .track{border-style:dashed;border-color:var(--magenta-dim)}
+.durbar.mark .fill{background:repeating-linear-gradient(90deg,var(--magenta-dim) 0 6px,transparent 6px 11px)}
+
+/* timeline */
+.tline{position:relative;padding-left:6px}
+.tline .pt{position:relative;padding-left:26px;padding-bottom:16px;border-left:1px solid var(--line);margin-left:6px}
+.tline .pt:last-child{border-left-color:transparent;padding-bottom:0}
+.tline .pt::before{content:"";position:absolute;left:-5px;top:3px;width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.tline .pt .yr{font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--gold-bright);line-height:1}
+.tline .pt .ev{font-size:13.5px;color:var(--parch-dim);margin-top:2px}
+
+/* arkana of the moment */
+.arkana{margin-top:20px;border:1px solid var(--line-cy);border-radius:10px;background:linear-gradient(135deg,rgba(53,231,212,.06),rgba(255,61,154,.05));padding:20px 22px;position:relative}
+.arkana .lab{font-family:var(--font-mono);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--cyan);display:flex;justify-content:space-between;align-items:center}
+.arkana .lab button{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);background:none;border:1px solid var(--line);border-radius:20px;padding:5px 12px;cursor:pointer;transition:.18s}
+.arkana .lab button:hover{color:var(--gold-bright);border-color:var(--gold);background:rgba(212,168,87,.08)}
+.arkana .txt{font-family:var(--font-body);font-size:17px;color:var(--parch);margin-top:10px;line-height:1.5;min-height:52px}
+.arkana .txt b{color:var(--gold-bright)}
+
+/* progress mini */
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.pcard{border:1px solid var(--line);border-radius:8px;padding:16px;background:rgba(16,10,30,.5);position:relative;text-align:center}
+.pcard .corner{position:absolute;width:9px;height:9px;border:1px solid var(--cyan);opacity:.6}
+.pcard .c1{top:6px;left:6px;border-right:0;border-bottom:0}
+.pcard .c2{bottom:6px;right:6px;border-left:0;border-top:0}
+.pcard b{font-family:var(--font-display);font-size:28px;color:var(--cyan);display:block;line-height:1;text-shadow:0 0 16px rgba(53,231,212,.4)}
+.pcard span{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--parch-dim);margin-top:6px;display:block}
+
+/* module cards */
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:14px}
+.mod{border:1px solid var(--line);border-radius:8px;padding:20px;background:linear-gradient(160deg,var(--panel),var(--abyss));cursor:pointer;transition:.2s;position:relative;overflow:hidden}
+.mod:hover{transform:translateY(-4px);border-color:var(--cyan);box-shadow:0 10px 34px rgba(0,0,0,.5)}
+.mod::after{content:"";position:absolute;right:-30px;top:-30px;width:90px;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(53,231,212,.14),transparent);opacity:0;transition:.3s}
+.mod:hover::after{opacity:1}
+.mod .num{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;color:var(--magenta)}
+.mod h3{font-family:var(--font-display);font-size:18px;color:var(--gold-bright);margin:8px 0 6px}
+.mod p{font-size:13.5px;color:var(--parch-dim);line-height:1.55}
+.mod .go{font-family:var(--font-mono);font-size:10px;color:var(--cyan);margin-top:10px;letter-spacing:.1em;opacity:.8}
+
+/* ===== KODEKS ===== */
+.codex{display:grid;grid-template-columns:230px 1fr;gap:28px;align-items:start}
+.toc{position:sticky;top:84px;border:1px solid var(--line);border-radius:6px;background:rgba(16,10,30,.55);padding:14px;max-height:calc(100vh - 110px);overflow:auto}
+.toc .tt{font-family:var(--font-mono);font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--cyan);margin-bottom:10px}
+.toc a{display:block;font-family:var(--font-mono);font-size:12px;color:var(--parch-dim);padding:7px 9px;border-radius:4px;cursor:pointer;text-decoration:none;transition:.15s;border-left:2px solid transparent}
+.toc a:hover{color:var(--gold-bright);background:rgba(212,168,87,.06)}
+.toc a.on{color:var(--cyan);border-left-color:var(--cyan);background:rgba(53,231,212,.07)}
+.chap{border:1px solid var(--line);border-radius:8px;margin-bottom:18px;overflow:hidden;background:linear-gradient(180deg,rgba(21,13,39,.5),rgba(16,10,30,.5))}
+.chap-head{display:flex;align-items:center;gap:14px;padding:18px 20px;cursor:pointer;transition:.2s}
+.chap-head:hover{background:rgba(53,231,212,.04)}
+.chap-no{font-family:var(--font-mono);font-size:13px;color:var(--magenta);font-weight:700;min-width:34px}
+.chap-head h3{font-family:var(--font-display);font-size:clamp(17px,2.6vw,22px);color:var(--gold-bright);flex:1;letter-spacing:.01em}
+.chev{font-family:var(--font-mono);color:var(--cyan);transition:.3s;font-size:18px}
+.chap.open .chev{transform:rotate(90deg)}
+.chap-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.chap-inner{padding:4px 24px 26px;border-top:1px solid var(--line)}
+.chap-inner h4{font-family:var(--font-display);font-size:16px;color:var(--cyan);margin:18px 0 6px;letter-spacing:.02em}
+.chap-inner p{margin:8px 0;color:var(--parch);font-size:15.5px}
+.chap-inner ul{margin:8px 0 8px 4px;list-style:none}
+.chap-inner li{position:relative;padding-left:22px;margin:7px 0;font-size:15px;color:var(--parch)}
+.chap-inner li::before{content:"◈";position:absolute;left:0;color:var(--gold);font-size:11px;top:2px}
+.chap-inner strong{color:var(--gold-bright);font-weight:600}
+.chap-inner .law{font-family:var(--font-mono);font-size:13.5px;color:var(--cyan);border-left:3px solid var(--cyan-dim);padding:10px 14px;margin:14px 0;background:rgba(53,231,212,.05);border-radius:0 5px 5px 0;line-height:1.6}
+.chap-inner .note{border-left:3px solid var(--gold);padding:10px 14px;margin:14px 0;background:rgba(212,168,87,.06);border-radius:0 5px 5px 0;font-size:14.5px}
+.chap-inner .note b{color:var(--gold-bright)}
+.pill{display:inline-block;font-family:var(--font-mono);font-size:11px;padding:3px 9px;border-radius:20px;border:1px solid var(--magenta-dim);color:var(--magenta);margin:2px 4px 2px 0;letter-spacing:.04em}
+
+/* ===== KAFELKI ===== */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
+.fbtn{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:7px 13px;border:1px solid var(--line);border-radius:20px;color:var(--parch-dim);background:none;cursor:pointer;transition:.15s;display:flex;align-items:center;gap:7px}
+.fbtn:hover{color:var(--cyan);border-color:var(--line-cy)}
+.fbtn.on{color:var(--void);background:var(--cyan);border-color:var(--cyan);font-weight:700}
+.fbtn .cnt{font-size:9.5px;opacity:.7}
+.fbtn.on .cnt{opacity:.85}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:16px}
+.tile{border:1px solid var(--line);border-radius:9px;background:linear-gradient(155deg,var(--panel),var(--abyss));padding:18px;position:relative;overflow:hidden;transition:.25s;cursor:pointer;min-height:120px}
+.tile::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--catc,var(--cyan));opacity:.85}
+.tile:hover{transform:translateY(-3px);border-color:var(--catc,var(--cyan));box-shadow:0 12px 30px rgba(0,0,0,.55)}
+.tile .tg{font-family:var(--font-mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--catc,var(--magenta));position:absolute;top:14px;right:14px;display:flex;align-items:center;gap:6px}
+.tile .tg .dot{width:7px;height:7px;border-radius:50%;background:var(--catc,var(--magenta));box-shadow:0 0 8px var(--catc,var(--magenta))}
+.tile .term{font-family:var(--font-display);font-size:19px;color:var(--gold-bright);line-height:1.12;padding-right:64px;margin-left:6px}
+.tile .short{font-size:13.5px;color:var(--parch-dim);margin-top:8px;margin-left:6px}
+.tile .more{max-height:0;overflow:hidden;transition:max-height .35s ease,opacity .3s,margin .3s;opacity:0;font-size:13.5px;color:var(--parch);margin-left:6px;border-top:1px solid transparent}
+.tile:hover .more,.tile.pin .more{max-height:240px;opacity:1;margin-top:12px;padding-top:10px;border-top-color:var(--line-cy)}
+.tile .hint{font-family:var(--font-mono);font-size:9px;color:var(--cyan-dim);position:absolute;bottom:10px;right:14px;letter-spacing:.1em;opacity:.7;transition:.2s}
+.tile:hover .hint,.tile.pin .hint{opacity:0}
+
+/* ===== FISZKI ===== */
+.fc-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 8px;justify-content:center}
+.fc-chip{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border:1px solid var(--line);border-radius:20px;color:var(--parch-dim);background:none;cursor:pointer;transition:.15s}
+.fc-chip:hover{color:var(--cyan);border-color:var(--line-cy)}
+.fc-chip.on{color:var(--void);background:var(--gold-bright);border-color:var(--gold-bright);font-weight:700}
+.fcard-stage{max-width:640px;margin:6px auto 0;perspective:1600px}
+.fcounter{font-family:var(--font-mono);font-size:12px;color:var(--parch-dim);text-align:center;margin-bottom:12px;letter-spacing:.08em;display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.fcounter b{color:var(--cyan)}
+.fcounter .tagchip{color:var(--gold);border:1px solid var(--line);border-radius:20px;padding:1px 10px}
+.fcard{position:relative;width:100%;aspect-ratio:16/10;cursor:pointer;transition:transform .6s;transform-style:preserve-3d}
+.fcard.flip{transform:rotateY(180deg)}
+.fface{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px;border:1px solid var(--line)}
+.fface .lab{font-family:var(--font-mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;position:absolute;top:18px;left:0;right:0}
+.fface .corner-tr,.fface .corner-bl{position:absolute;width:16px;height:16px;opacity:.5}
+.fface .corner-tr{top:12px;right:12px;border-top:1px solid var(--cyan);border-right:1px solid var(--cyan)}
+.fface .corner-bl{bottom:12px;left:12px;border-bottom:1px solid var(--cyan);border-left:1px solid var(--cyan)}
+.ffront{background:linear-gradient(160deg,var(--panel-2),var(--abyss))}
+.ffront .lab{color:var(--cyan)}
+.ffront .q{font-family:var(--font-display);font-size:clamp(18px,3.4vw,25px);color:var(--gold-bright);line-height:1.25}
+.fback{background:linear-gradient(160deg,#1a1330,#0d0a1a);transform:rotateY(180deg)}
+.fback .lab{color:var(--magenta)}
+.fback .a{font-size:clamp(15px,2.6vw,18px);color:var(--parch);line-height:1.5}
+.fhint{font-family:var(--font-mono);font-size:10px;color:var(--parch-dim);position:absolute;bottom:16px;left:0;right:0;letter-spacing:.16em;text-transform:uppercase}
+.fnav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.fnav button{font-family:var(--font-mono);font-size:12px;letter-spacing:.06em;padding:11px 17px;border:1px solid var(--line);border-radius:4px;color:var(--gold);background:rgba(212,168,87,.05);cursor:pointer;transition:.18s;text-transform:uppercase}
+.fnav button:hover{color:var(--gold-bright);border-color:var(--gold)}
+.fnav .known{color:var(--cyan);border-color:var(--line-cy);background:rgba(53,231,212,.06)}
+.fnav .known.is{background:var(--cyan);color:var(--void);font-weight:700}
+.fprog{height:6px;background:rgba(255,255,255,.06);border-radius:3px;max-width:640px;margin:18px auto 0;overflow:hidden;position:relative}
+.fprog b{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:width .4s;border-radius:3px}
+.fprog-lab{font-family:var(--font-mono);font-size:10px;color:var(--parch-dim);text-align:center;margin-top:7px;letter-spacing:.1em}
+.fprog-lab b{color:var(--cyan)}
+
+/* ===== TEST ===== */
+.quiz-shell{max-width:780px;margin:0 auto}
+.qbar{display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:12px;color:var(--parch-dim);margin-bottom:8px;letter-spacing:.06em}
+.qbar b{color:var(--cyan)}
+.qprog{height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;margin-bottom:24px;display:flex;gap:2px}
+.qprog .seg2{flex:1;background:rgba(255,255,255,.05);border-radius:1px;transition:.25s}
+.qprog .seg2.done{background:var(--cyan-dim)}
+.qprog .seg2.cur{background:var(--gold-bright)}
+.qprog .seg2.miss{background:var(--magenta-dim)}
+.qcard{border:1px solid var(--line);border-radius:12px;padding:26px;background:linear-gradient(180deg,rgba(21,13,39,.6),rgba(16,10,30,.6))}
+.qno{font-family:var(--font-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--magenta);margin-bottom:10px;display:flex;justify-content:space-between}
+.qno .cat{color:var(--cyan);opacity:.85}
+.qtext{font-family:var(--font-display);font-size:clamp(18px,3vw,23px);color:var(--gold-bright);line-height:1.3;margin-bottom:22px}
+.opts{display:flex;flex-direction:column;gap:11px}
+.opt{display:flex;align-items:flex-start;gap:13px;padding:14px 16px;border:1px solid var(--line);border-radius:6px;cursor:pointer;transition:.16s;background:rgba(255,255,255,.015);font-size:15.5px;color:var(--parch)}
+.opt:hover{border-color:var(--cyan);background:rgba(53,231,212,.05)}
+.opt .key{font-family:var(--font-mono);font-size:13px;font-weight:700;color:var(--cyan);border:1px solid var(--line-cy);border-radius:4px;width:26px;height:26px;display:flex;align-items:center;justify-content:center;flex:none}
+.opt.correct{border-color:var(--cyan);background:rgba(53,231,212,.12)}
+.opt.correct .key{background:var(--cyan);color:var(--void)}
+.opt.wrong{border-color:var(--magenta);background:rgba(255,61,154,.1)}
+.opt.wrong .key{background:var(--magenta);color:var(--void)}
+.opt.lock{pointer-events:none}
+.explain{margin-top:18px;border-left:3px solid var(--gold);padding:12px 16px;background:rgba(212,168,87,.07);border-radius:0 5px 5px 0;font-size:14.5px;display:none}
+.explain.show{display:block;animation:fade .3s}
+.explain b{color:var(--gold-bright)}
+.qfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
+.qfoot .running{font-family:var(--font-mono);font-size:12px;color:var(--parch-dim)}
+.qfoot .running b{color:var(--cyan)}
+.result{text-align:center;border:1px solid var(--line);border-radius:12px;padding:40px 28px;background:linear-gradient(180deg,rgba(21,13,39,.6),rgba(16,10,30,.6))}
+.result .ring{width:150px;height:150px;margin:0 auto 18px;position:relative}
+.result .ring svg{transform:rotate(-90deg)}
+.result .ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.result .ring .pct b{font-family:var(--font-display);font-size:40px;line-height:1;background:linear-gradient(135deg,var(--cyan),var(--gold-bright));-webkit-background-clip:text;background-clip:text;color:transparent}
+.result .ring .pct span{font-family:var(--font-mono);font-size:11px;color:var(--parch-dim);letter-spacing:.1em}
+.result .verdict{font-family:var(--font-display);font-size:24px;color:var(--gold-bright);margin:6px 0 6px}
+.result p{color:var(--parch-dim);max-width:48ch;margin:0 auto 22px}
+.review{max-width:780px;margin:24px auto 0;text-align:left}
+.review h4{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--magenta);margin-bottom:12px}
+.rev-item{border:1px solid var(--magenta-dim);border-radius:8px;padding:14px 16px;margin-bottom:10px;background:rgba(255,61,154,.05)}
+.rev-item .q{font-size:14.5px;color:var(--gold-bright);margin-bottom:6px}
+.rev-item .a{font-size:13.5px;color:var(--parch)}
+.rev-item .a .ok{color:var(--cyan)}
+.rev-item .a .no{color:var(--magenta);text-decoration:line-through;opacity:.85}
+
+/* ===== KAZUSY ===== */
+.cases{display:flex;flex-direction:column;gap:20px;max-width:880px}
+.case{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:linear-gradient(180deg,rgba(21,13,39,.55),rgba(16,10,30,.55))}
+.case-top{padding:22px 24px;border-bottom:1px solid var(--line)}
+.case .badge{font-family:var(--font-mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--magenta);margin-bottom:8px;display:inline-block;border:1px solid var(--magenta-dim);padding:3px 10px;border-radius:20px}
+.case h3{font-family:var(--font-display);font-size:clamp(19px,3vw,25px);color:var(--gold-bright);margin-bottom:12px}
+.case .scen{font-size:15.5px;color:var(--parch);line-height:1.6}
+.case .hints{margin-top:16px}
+.case .hints .ht{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
+.case .hints ul{list-style:none}
+.case .hints li{position:relative;padding-left:22px;margin:6px 0;font-size:14.5px;color:var(--parch-dim)}
+.case .hints li::before{content:"⟡";position:absolute;left:0;color:var(--cyan);font-size:12px}
+.case-foot{padding:18px 24px}
+.reveal-btn{font-family:var(--font-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:11px 18px;border:1px solid var(--gold);border-radius:4px;color:var(--gold-bright);background:rgba(212,168,87,.06);cursor:pointer;transition:.18s;width:100%}
+.reveal-btn:hover{background:rgba(212,168,87,.14)}
+.answer{max-height:0;overflow:hidden;transition:max-height .5s ease}
+.answer.open{margin-top:16px}
+.answer-in{border-top:1px solid var(--gold);padding-top:16px}
+.answer-in .at{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.answer-in p{font-size:15px;color:var(--parch);line-height:1.65;margin:8px 0}
+.answer-in strong{color:var(--gold-bright)}
+
+.foot{border-top:1px solid var(--line);padding:28px 0 50px;text-align:center;font-family:var(--font-mono);font-size:11px;color:var(--parch-dim);letter-spacing:.1em;line-height:1.9}
+.foot b{color:var(--cyan)}
+
+@media(max-width:880px){
+  .hero{grid-template-columns:1fr;gap:24px}.wheel-wrap{order:-1}
+  .ess-grid{grid-template-columns:1fr}
+  .codex{grid-template-columns:1fr}
+  .toc{position:static;max-height:none;display:flex;gap:6px;overflow-x:auto;flex-wrap:nowrap}
+  .toc .tt{display:none}.toc a{white-space:nowrap;border-left:none;border-bottom:2px solid transparent}
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){.bar{gap:10px}nav{width:100%;justify-content:flex-start;overflow-x:auto}}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--void)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--cyan-dim),var(--magenta-dim));border-radius:5px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* === NEW STYLES V2 === */
+#bg-particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Keyboard HUD */
+.kbd-hud {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  background: rgba(8,6,15,0.95);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  z-index: 90;
+  display: none;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+  backdrop-filter: blur(10px);
+  color: var(--parch);
+}
+.kbd-hud.open { display: block; animation: fade 0.2s ease; }
+.kbd-hud h4 { color: var(--gold-bright); margin-bottom: 8px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.kbd-hud div { margin: 4px 0; display: flex; justify-content: space-between; gap: 20px; }
+.kbd-hud kbd { background: rgba(255,255,255,0.1); padding: 1px 5px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.2); color: var(--cyan); }
+
+/* Theme customizer buttons */
+.ctrl-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-left: 14px;
+  flex-wrap: wrap;
+}
+.ctrl-btn {
+  background: rgba(212,168,87,.08);
+  border: 1px solid var(--line);
+  color: var(--gold);
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  cursor: pointer;
+  transition: .15s;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.ctrl-btn:hover {
+  background: rgba(53,231,212,.1);
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+.ctrl-btn.active-mute {
+  border-color: var(--magenta);
+  color: var(--magenta);
+  background: rgba(255,61,154,.08);
+}
+
+/* Theme overrides */
+body.theme-matrix {
+  --void:#020502;--abyss:#051206;--panel:#0a210c;--panel-2:#103013;
+  --cyan:#13d310;--cyan-dim:#0b7e09;--magenta:#00ff66;--magenta-dim:#008c37;
+  --gold:#7dff4f;--gold-bright:#9fff7a;--ember:#00ff50;--parch:#bbf1be;--parch-dim:#6d9d71;
+  --line:rgba(19,211,16,.25);--line-cy:rgba(19,211,16,.35);
+}
+body.theme-solar {
+  --void:#0e0a05;--abyss:#1a1006;--panel:#241609;--panel-2:#301d0c;
+  --cyan:#ffab1a;--cyan-dim:#bf7d0e;--magenta:#ff5100;--magenta-dim:#bf3d00;
+  --gold:#ffd24d;--gold-bright:#ffe599;--ember:#ff9100;--parch:#ebd3be;--parch-dim:#b0957d;
+  --line:rgba(255,171,26,.25);--line-cy:rgba(255,171,26,.35);
+}
+body.theme-void {
+  --void:#000000;--abyss:#0c0c0c;--panel:#151515;--panel-2:#202020;
+  --cyan:#ffffff;--cyan-dim:#888888;--magenta:#aaaaaa;--magenta-dim:#555555;
+  --gold:#dddddd;--gold-bright:#ffffff;--ember:#cccccc;--parch:#e0e0e0;--parch-dim:#909090;
+  --line:rgba(255,255,255,.15);--line-cy:rgba(255,255,255,.25);
+}
+
+/* CRT Screen Effect V2 (Improved) */
+@keyframes crt-scanline {
+  0% { transform: translateY(-100vh); }
+  100% { transform: translateY(100vh); }
+}
+body.crt-active::before {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0; left: 0; right: 0; height: 8px;
+  background: rgba(53, 231, 212, 0.06);
+  z-index: 99998;
+  pointer-events: none;
+  animation: crt-scanline 10s linear infinite;
+}
+body.crt-active::after {
+  content: " ";
+  display: block;
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.22) 50%),
+              radial-gradient(circle, rgba(0,0,0,0) 65%, rgba(0,0,0,0.65) 100%);
+  z-index: 99999;
+  background-size: 100% 4px, 100% 100%;
+  pointer-events: none;
+}
+@keyframes flicker {
+  0% { opacity: 0.992; }
+  50% { opacity: 1.0; }
+  100% { opacity: 0.996; }
+}
+body.crt-active {
+  animation: flicker 0.25s infinite;
+}
+body.crt-active * {
+  text-shadow: 0 0 1.5px rgba(53, 231, 212, 0.3) !important;
+}
+
+/* Mana / Progress bar in header */
+.mana-bar-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--cyan);
+  border: 1px solid var(--line);
+  background: rgba(53,231,212,.03);
+  padding: 4px 10px;
+  border-radius: 4px;
+}
+.mana-gauge {
+  width: 80px;
+  height: 8px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.mana-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan-dim), var(--cyan));
+  width: 0%;
+  transition: width 0.5s ease;
+  box-shadow: 0 0 8px var(--cyan);
+}
+
+/* Image Zoom Lightbox Styles */
+img:not(.lightbox-content) {
+  cursor: zoom-in;
+  transition: filter 0.2s, transform 0.2s;
+}
+img:not(.lightbox-content):hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+.lightbox-modal {
+  display: none;
+  position: fixed;
+  z-index: 999999;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+  backdrop-filter: blur(8px);
+  animation: fade 0.2s ease;
+}
+.lightbox-modal.open {
+  display: flex;
+}
+.lightbox-content {
+  max-width: 90%;
+  max-height: 85%;
+  object-fit: contain;
+  border: 2px solid var(--line-cy);
+  border-radius: 8px;
+  box-shadow: 0 0 30px rgba(53,231,212,0.4);
+  transition: transform 0.25s ease;
+  cursor: zoom-out;
+}
+.lightbox-content:hover {
+  transform: scale(1.01);
+}
+.lightbox-close {
+  position: absolute;
+  top: 24px;
+  right: 32px;
+  color: var(--parch-dim);
+  font-size: 38px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.15s;
+}
+.lightbox-close:hover {
+  color: var(--magenta);
+}
+.lightbox-caption {
+  position: absolute;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--cyan);
+}
+
+/* Terminal diagnostics */
+.terminal-logsCollapsed {
+  position: fixed;
+  bottom: 0;
+  right: 20px;
+  background: var(--abyss);
+  border: 1px solid var(--line);
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  cursor: pointer;
+  z-index: 100;
+  display: flex;
+  gap: 16px;
+  box-shadow: 0 -4px 15px rgba(0,0,0,0.5);
+  transition: background 0.2s;
+}
+.terminal-logsCollapsed:hover {
+  background: var(--panel);
+  border-color: var(--cyan);
+}
+.term-status {
+  color: var(--cyan);
+  font-weight: bold;
+}
+.term-status::before {
+  content: "● ";
+  animation: blink 1.2s infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+.terminal-panel {
+  position: fixed;
+  bottom: 0;
+  right: 20px;
+  width: 380px;
+  height: 220px;
+  background: rgba(8, 6, 15, 0.95);
+  border: 1px solid var(--line-cy);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 -8px 24px rgba(0,0,0,0.7);
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.1, 0.9, 0.2, 1);
+  backdrop-filter: blur(10px);
+}
+.terminal-panel.open {
+  transform: translateY(0);
+}
+.term-header {
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  padding: 6px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--gold-bright);
+}
+.term-close {
+  background: none;
+  border: none;
+  color: var(--magenta);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+.term-body {
+  padding: 10px;
+  overflow-y: auto;
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--parch-dim);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.term-log {
+  border-left: 2px solid var(--cyan-dim);
+  padding-left: 6px;
+  line-height: 1.3;
+}
+.term-log .time {
+  color: var(--gold);
+  margin-right: 4px;
+}
+.term-log .sys {
+  color: var(--cyan);
+  font-weight: bold;
+  margin-right: 4px;
+}
+.term-log.error {
+  border-left-color: var(--magenta);
+}
+.term-log.error .sys {
+  color: var(--magenta);
+}
+
+/* Cyber-Sąd Game styles */
+.game-container {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(21,13,39,.65), rgba(16,10,30,.65));
+  overflow: hidden;
+  position: relative;
+  min-height: 480px;
+}
+.game-start-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  text-align: center;
+  min-height: 480px;
+  box-sizing: border-box;
+}
+.game-title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 4vw, 42px);
+  color: var(--gold-bright);
+  text-shadow: 0 0 24px rgba(212,168,87,.45);
+  margin-bottom: 12px;
+}
+.game-subtitle {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--cyan);
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.game-intro-text {
+  max-width: 60ch;
+  color: var(--parch-dim);
+  line-height: 1.6;
+  margin-bottom: 24px;
+  font-size: 15px;
+}
+.game-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  min-height: 480px;
+}
+@media(max-width: 768px) {
+  .game-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.game-sidebar {
+  border-right: 1px solid var(--line);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(16, 10, 30, 0.4);
+}
+.game-main {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.game-integrity-wrap {
+  margin-bottom: 20px;
+}
+.game-integrity-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .15em;
+  color: var(--magenta);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+.game-integrity-bar {
+  height: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.game-integrity-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--magenta-dim), var(--magenta));
+  width: 100%;
+  transition: width 0.4s ease;
+  box-shadow: 0 0 10px var(--magenta-dim);
+}
+.character-avatar-wrap {
+  width: 150px;
+  height: 150px;
+  margin: 0 auto 16px;
+  border: 1px dashed var(--line-cy);
+  border-radius: 50%;
+  padding: 8px;
+  background: rgba(53, 231, 212, 0.03);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.character-avatar-svg {
+  width: 100%;
+  height: 100%;
+}
+.witness-info {
+  text-align: center;
+  margin-bottom: 16px;
+}
+.witness-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--gold-bright);
+}
+.witness-role {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--cyan);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.dialog-box {
+  background: rgba(8, 6, 15, 0.6);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--parch);
+  flex: 1;
+  min-height: 120px;
+  position: relative;
+}
+.dialog-box::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 6px var(--cyan);
+}
+.clues-section {
+  margin-bottom: 20px;
+}
+.clues-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .2em;
+  color: var(--cyan);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.clues-grid {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.clue-btn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  background: rgba(212,168,87,.03);
+  color: var(--gold);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.clue-btn:hover {
+  border-color: var(--gold);
+  background: rgba(212,168,87,.08);
+  color: var(--gold-bright);
+}
+.clue-btn.read {
+  border-color: var(--cyan-dim);
+  color: var(--cyan);
+  background: rgba(53,231,212,.03);
+}
+.decision-section {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+  background: rgba(8,6,15,0.4);
+}
+.decision-step-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .15em;
+  color: var(--gold-bright);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.decision-select {
+  width: 100%;
+  padding: 10px;
+  background: var(--abyss);
+  border: 1px solid var(--line);
+  color: var(--parch);
+  font-family: var(--font-body);
+  font-size: 14px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.decision-select:focus {
+  border-color: var(--cyan);
+}
+.decision-select option {
+  background: var(--void);
+  color: var(--parch);
+}
+.clue-viewer-modal {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 6, 15, 0.95);
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  z-index: 10;
+  display: none;
+  animation: fade .25s ease;
+}
+.clue-viewer-modal.open {
+  display: flex;
+}
+.clue-viewer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+.clue-viewer-title {
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--gold-bright);
+}
+.clue-viewer-body {
+  flex: 1;
+  overflow-y: auto;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--parch);
+  font-family: var(--font-body);
+}
+.clue-viewer-close {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 6px 12px;
+  border: 1px solid var(--magenta);
+  color: var(--magenta);
+  background: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+.clue-viewer-close:hover {
+  background: rgba(255,61,154,0.1);
+}
+</style>
+</head>
+<body>
+<canvas id="bg-particles"></canvas>
+<audio id="ambient-player" loop src="Tome_of_the_Clockwork_Vault.mp3" style="display:none;"></audio>
+<div class="bgfx"></div>
+<div class="scan"></div>
+
+<header>
+  <div class="bar">
+    <div class="brand">
+      <svg class="crest" viewBox="0 0 100 100"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35e7d4"/><stop offset="1" stop-color="#f0cd82"/></linearGradient></defs>
+        <circle cx="50" cy="50" r="44" fill="none" stroke="url(#cg)" stroke-width="2"/><circle cx="50" cy="50" r="30" fill="none" stroke="#ff3d9a" stroke-width="1" opacity=".7"/>
+        <path d="M50 12 L50 88 M12 50 L88 50" stroke="url(#cg)" stroke-width="1" opacity=".5"/><path d="M50 22 L62 50 L50 78 L38 50 Z" fill="none" stroke="#f0cd82" stroke-width="1.5"/><circle cx="50" cy="50" r="5" fill="#35e7d4"/></svg>
+      <div><h1>Prawo Według Migłowa</h1><div class="sub">Prawo Autorskie // Kodeks</div></div>
+    </div>
+    
+    <div class="mana-bar-container" title="Twój poziom many (oparty na postępie nauki)">
+      <span>MANA</span>
+      <div class="mana-gauge"><div class="mana-fill" id="mana-fill-bar"></div></div>
+      <span id="mana-percent">0%</span>
+    </div>
+    <div class="ctrl-row">
+      <!-- Ambient controls (ON by default) -->
+      <div class="ambient-ctrl" style="display:flex; align-items:center; gap:8px; border:1px solid var(--line); padding:4px 10px; border-radius:20px; font-family:var(--font-mono); font-size:10px; background:rgba(212,168,87,.03);">
+        <button class="ctrl-btn" id="btn-ambient" onclick="toggleAmbient()" style="margin:0; padding:2px 8px; border:none; background:rgba(53,231,212,.15); color:var(--cyan);">🎵 Ambient: ON</button>
+        <input type="range" id="ambient-vol" min="0" max="1" step="0.05" value="0.30" oninput="setAmbientVolume(this.value)" style="width:60px; height:3px; cursor:pointer; accent-color:var(--cyan);">
+        <span id="ambient-vol-val" style="color:var(--cyan); min-width:24px; text-align:right;">30%</span>
+      </div>
+      <button class="ctrl-btn" id="btn-sound" onclick="toggleMute()" title="Przełącz dźwięk (M)">🔊 Synt</button>
+      <button class="ctrl-btn" id="btn-theme" onclick="cycleTheme()" title="Zmień motyw (T)">🎨 Motyw</button>
+      <button class="ctrl-btn" id="btn-crt" onclick="toggleCRT()" title="Zmień CRT">📺 Retro</button>
+      <button class="ctrl-btn" onclick="toggleHelp()" title="Skróty Klawiszowe">⌨ Skróty</button>
+    </div>
+    <nav id="nav">
+      <button class="tab active" data-go="home">Splot</button>
+      <button class="tab" data-go="codex">Kodeks</button>
+      <button class="tab" data-go="tiles">Węzły</button>
+      <button class="tab" data-go="cards">Fiszki</button>
+      <button class="tab" data-go="quiz">Test</button>
+      <button class="tab" data-go="cases">Kazusy</button>
+      <button class="tab" data-go="game">Cyber-Sąd</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ===== HOME ===== -->
+<section class="view active" data-view="home">
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="kicker">// inicjalizacja sesji &middot; egzamin 17.06</div>
+      <h2>Prawo Autorskie<span class="neon">Arkana Własności Intelektualnej</span></h2>
+      <p>Wczytujesz się do <em>Splotu</em> — archiwum, gdzie normy prawa zapisano jak runy w obwodzie. Obróć <em>Koło Arkanów</em> obok, by wyłuskać kluczowe liczby, a niżej znajdziesz Esencję: wizualną ściągę i oś czasu.</p>
+      <div class="cta-row">
+        <button class="btn primary" data-go="quiz">Rozpocznij test (30 pytań)</button>
+        <button class="btn ghost" data-go="codex">Otwórz kodeks</button>
+      </div>
+      <div class="timer">
+        <div class="lab">// odliczanie do egzaminu</div>
+        <div class="clock" id="clock">
+          <div class="u"><b id="cd">–</b><span>dni</span></div><div class="u"><b id="ch">–</b><span>godzin</span></div>
+          <div class="u"><b id="cm">–</b><span>minut</span></div><div class="u"><b id="cs">–</b><span>sekund</span></div>
+        </div>
+        <div class="when">⟢ 17.06 &middot; godz. 14:00 &middot; sala 101 &middot; 10 pytań zamkniętych (10 pkt) + 1 kazus (5 pkt)</div>
+      </div>
+    </div>
+
+    <div class="wheel-wrap">
+      <div class="wheel-stage">
+        <svg class="wheel-deco rot-slow" viewBox="0 0 400 400"><circle cx="200" cy="200" r="186" fill="none" stroke="#d4a857" stroke-width=".6" stroke-dasharray="2 9" opacity=".6"/><g id="deco-ticks"></g></svg>
+        <svg class="wheel-deco rot-med" viewBox="0 0 400 400"><circle cx="200" cy="200" r="168" fill="none" stroke="#ff3d9a" stroke-width=".6" opacity=".4"/></svg>
+        <svg class="wheel" viewBox="0 0 400 400" id="wheel"></svg>
+        <div class="wheel-core" id="wheel-core">
+          <div class="val" id="wc-val">§</div><div class="unit" id="wc-unit"></div><div class="lab" id="wc-lab">Koło Arkanów</div>
+        </div>
+      </div>
+      <div class="readout" id="readout"><b>Dotknij segmentu</b>, by odsłonić arkanę. Każdy to liczba lub data, którą musisz znać na pamięć.</div>
+      <div class="wheel-hint"><span>◷ klikaj segmenty</span><button id="wheel-rand">⟲ losuj arkanę</button></div>
+    </div>
+  </div>
+
+  <!-- ESENCJA -->
+  <div class="section-divider"><span class="tag">// destylat</span><span class="ttl">Esencja</span><span class="ln"></span></div>
+  <div class="ess-grid">
+    <div class="panel">
+      <div class="ph">// ściąga liczb</div>
+      <div class="pt2">Czasy ochrony — porównanie</div>
+      <div id="durbars"></div>
+      <div style="font-family:var(--font-mono);font-size:11px;color:var(--parch-dim);margin-top:14px;letter-spacing:.04em">▸ <b style="color:var(--magenta)">50</b> to <em>minimum berneńskie</em> (kreskowane). Polska daje <b style="color:var(--gold-bright)">70</b>.</div>
+    </div>
+    <div class="panel">
+      <div class="ph">// oś czasu</div>
+      <div class="pt2">Od Gutenberga do PrWłPrz</div>
+      <div class="tline" id="tline"></div>
+    </div>
+  </div>
+
+  <div class="arkana">
+    <div class="lab"><span>// arkana chwili</span><button id="ark-next">⟲ następna</button></div>
+    <div class="txt" id="ark-txt"></div>
+  </div>
+
+  <!-- progress -->
+  <div class="section-divider"><span class="tag">// stan</span><span class="ttl">Twój postęp</span><span class="ln"></span></div>
+  <div class="pgrid">
+    <div class="pcard"><i class="corner c1"></i><i class="corner c2"></i><b id="pg-best">–</b><span>Najlepszy wynik testu</span></div>
+    <div class="pcard"><i class="corner c1"></i><i class="corner c2"></i><b id="pg-known">0</b><span>Fiszek „umiem”</span></div>
+    <div class="pcard"><i class="corner c1"></i><i class="corner c2"></i><b id="pg-cases">0</b><span>Kazusów odsłoniętych</span></div>
+    <div class="pcard"><i class="corner c1"></i><i class="corner c2"></i><b id="pg-tiles">25</b><span>Węzłów wiedzy</span></div>
+  </div>
+
+  <!-- modules -->
+  <div class="section-divider"><span class="tag">// nawigacja</span><span class="ttl">Moduły</span><span class="ln"></span></div>
+  <div class="mods" id="mods"></div>
+</section>
+
+<!-- ===== KODEKS ===== -->
+<section class="view" data-view="codex">
+  <div class="section-intro-wrap" style="display:flex; gap:24px; align-items:center; margin-bottom:24px; flex-wrap:wrap;">
+    <img src="cyber_law_book.png" alt="Księga Arkanów" style="width:110px; height:110px; object-fit:contain; border-radius:8px; border:1px solid var(--line); box-shadow:0 0 16px rgba(212,168,87,0.2);">
+    <div style="flex:1; min-width:280px;">
+      <div class="eyebrow">Moduł 01 // pełny przewodnik</div>
+      <h2 class="shead">Kodeks Arkanów</h2>
+      <p class="intro" style="margin-top:4px;">Cała teoria z wykładów spleciona w jeden tom — 16 rozdziałów. Dotknij rozdziału, by go rozwinąć; po lewej spis treści działa jak nawigacja.</p>
+    </div>
+  </div>
+  <div class="codex" style="margin-top:24px">
+    <aside class="toc" id="toc"><div class="tt">// spis treści</div></aside>
+    <div id="codex-body"></div>
+  </div>
+</section>
+
+<!-- ===== KAFELKI ===== -->
+<section class="view" data-view="tiles">
+  <div class="section-intro-wrap" style="display:flex; gap:24px; align-items:center; margin-bottom:24px; flex-wrap:wrap;">
+    <img src="cyber_intellectual_shield.png" alt="Tarcza Własności" style="width:110px; height:110px; object-fit:contain; border-radius:8px; border:1px solid var(--line); box-shadow:0 0 16px rgba(255,61,154,0.2);">
+    <div style="flex:1; min-width:280px;">
+      <div class="eyebrow">Moduł 02 // węzły wiedzy</div>
+      <h2 class="shead">Splot Pojęć</h2>
+      <p class="intro" style="margin-top:4px;">Każdy węzeł to jeden klucz: definicja, data albo liczba lat ochrony. <em>Najedź lub dotknij</em>, by odsłonić rozszerzenie. Kolor po lewej i kropka = kategoria.</p>
+    </div>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="tiles" id="tiles"></div>
+</section>
+
+<!-- ===== FISZKI ===== -->
+<section class="view" data-view="cards">
+  <div class="section-intro-wrap" style="display:flex; gap:24px; align-items:center; margin-bottom:24px; flex-wrap:wrap;">
+    <img src="cyber_flashcards.png" alt="Karty Pamięci" style="width:110px; height:110px; object-fit:contain; border-radius:8px; border:1px solid var(--line); box-shadow:0 0 16px rgba(138,180,255,0.2);">
+    <div style="flex:1; min-width:280px;">
+      <div class="eyebrow">Moduł 03 // powtórka</div>
+      <h2 class="shead">Karty Pamięci</h2>
+      <p class="intro" style="margin-top:4px;">Fiszki pytanie–odpowiedź. Dotknij karty (lub spacja), by ją obrócić; strzałki ‹ › przewijają. Oznaczaj, co <em>umiesz</em> — możesz też ćwiczyć tylko nieopanowane.</p>
+    </div>
+  </div>
+  <div class="fc-tools" id="fc-cats"></div>
+  <div class="fc-tools" style="margin-top:0">
+    <button class="fc-chip" id="fc-mode">◑ tryb: wszystkie</button>
+    <button class="fc-chip" id="fc-reset">⟲ wyczyść „umiem”</button>
+  </div>
+  <div class="fcard-stage">
+    <div class="fcounter"><span>Karta <b id="fc-now">1</b> / <span id="fc-total">–</span></span><span class="tagchip" id="fc-tag"></span></div>
+    <div class="fcard" id="fcard">
+      <div class="fface ffront"><i class="corner-tr"></i><i class="corner-bl"></i><div class="lab">// pytanie</div><div class="q" id="fc-q"></div><div class="fhint">dotknij / spacja — obróć</div></div>
+      <div class="fface fback"><i class="corner-tr"></i><i class="corner-bl"></i><div class="lab">// odpowiedź</div><div class="a" id="fc-a"></div><div class="fhint">dotknij / spacja — wróć</div></div>
+    </div>
+    <div class="fprog"><b id="fc-bar" style="width:0%"></b></div>
+    <div class="fprog-lab">Opanowane: <b id="fc-known-n">0</b> / <span id="fc-known-tot">–</span></div>
+    <div class="fnav">
+      <button onclick="prevCard()">‹ Poprz.</button>
+      <button class="known" id="fc-known" onclick="markKnown()">✦ Umiem</button>
+      <button onclick="shuffleCards()">⟲ Tasuj</button>
+      <button onclick="nextCard()">Nast. ›</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TEST ===== -->
+<section class="view" data-view="quiz">
+  <div class="section-intro-wrap" style="display:flex; gap:24px; align-items:center; margin-bottom:24px; flex-wrap:wrap;">
+    <img src="cyber_exam.png" alt="Test Arkaniczny" style="width:110px; height:110px; object-fit:contain; border-radius:8px; border:1px solid var(--line); box-shadow:0 0 16px rgba(53,231,212,0.2);">
+    <div style="flex:1; min-width:280px;">
+      <div class="eyebrow">Moduł 04 // próba</div>
+      <h2 class="shead">Test Arkaniczny</h2>
+      <p class="intro" style="margin-top:4px;">30 pytań jednokrotnego wyboru, losowanych z puli 45 — z wyjaśnieniem po każdej odpowiedzi. Na końcu wynik procentowy, werdykt i lista pytań do poprawki.</p>
+    </div>
+  </div>
+  <div class="quiz-shell" id="quiz-shell" style="margin-top:24px"></div>
+</section>
+
+<!-- ===== KAZUSY ===== -->
+<section class="view" data-view="cases">
+  <div class="section-intro-wrap" style="display:flex; gap:24px; align-items:center; margin-bottom:24px; flex-wrap:wrap;">
+    <img src="cyber_cases.png" alt="Kazusy" style="width:110px; height:110px; object-fit:contain; border-radius:8px; border:1px solid var(--line); box-shadow:0 0 16px rgba(212,168,87,0.2);">
+    <div style="flex:1; min-width:280px;">
+      <div class="eyebrow">Moduł 05 // pytanie otwarte</div>
+      <h2 class="shead">Kazusy do Rozwiązania</h2>
+      <p class="intro" style="margin-top:4px;">Tu rozgrywa się te 5 punktów. Przeczytaj stan faktyczny, rozpisz w głowie rozwiązanie z pytań pomocniczych, a potem odsłoń <em>wzorcową odpowiedź</em>.</p>
+    </div>
+  </div>
+  <div class="cases" id="cases" style="margin-top:24px"></div>
+</section>
+
+</div>
+
+
+<!-- KEYBOARD SHORTCUTS HUD -->
+<div class="kbd-hud" id="kbd-hud">
+  <h4>Skróty klawiszowe</h4>
+  <div><span>Karty 1-7:</span><span><kbd>1</kbd> - <kbd>7</kbd></span></div>
+  <div><span>Obróć fiszkę:</span><span><kbd>Spacja</kbd></span></div>
+  <div><span>Przewiń fiszkę:</span><span><kbd>←</kbd> / <kbd>→</kbd></span></div>
+  <div><span>Oznacz "Umiem":</span><span><kbd>U</kbd></span></div>
+  <div><span>Wybór w teście:</span><span><kbd>A</kbd> / <kbd>B</kbd> / <kbd>C</kbd> / <kbd>D</kbd></span></div>
+  <div><span>Następne pytanie:</span><span><kbd>Enter</kbd></span></div>
+  <div><span>Wycisz syntezator:</span><span><kbd>M</kbd></span></div>
+  <div><span>Zmień motyw:</span><span><kbd>T</kbd></span></div>
+</div>
+
+
+<!-- ===== CYBER-SĄD ===== -->
+<section class="view" data-view="game">
+  <div class="eyebrow">Moduł 06 // symulacja jurysdykcji</div>
+  <h2 class="shead">Strażnik Splotu: Cyber-Sąd</h2>
+  <p class="intro">Jako Asesor Splotu musisz chronić strukturę prawa autorskiego przed anomaliami i naruszeniami. Przesłuchaj 5 podsądnych, przeanalizuj dowody w bazie i wydaj bezbłędny werdykt.</p>
+  
+  <div class="game-container" id="game-container" style="margin-top:24px">
+    <!-- Dynamic Content managed by JavaScript -->
+  </div>
+</section>
+
+<div class="foot wrap">
+  <div>SPLOT ARKANÓW v2 &middot; terminal kodeksu prawa autorskiego</div>
+  <div>Materiał oparty na Twoich notatkach &middot; PrAut <b>1994</b> &amp; PrWłPrz <b>2000</b></div>
+  <div>// powodzenia jutro, Maciek &mdash; ⟢ <b>17.06 14:00 sala 101</b></div>
+</div>
+
+<script>
+/* ===== KODEKS ===== */
+const GUIDE=[
+{no:"I",t:"Własność intelektualna",h:`
+<p><strong>Prawo własności intelektualnej</strong> to nie samodzielna gałąź, lecz <strong>gałąź kompleksowa</strong> — czerpie definicje z prawa cywilnego, a sposób karania z prawa karnego; sięga też do gospodarczego i administracyjnego.</p>
+<div class="law">Def. (Michniewicz, 2019): zespół norm regulujących zachowania społeczne wobec indywidualnych, dotychczas niespotykanych przejawów umysłu ludzkiego, których efektem jest powstanie oryginalnego dzieła w sferze kultury duchowej lub materialnej.</div>
+<h4>Ochrona — czyli co?</h4>
+<p>Ochrona to strzeżenie dobra przed utratą, zaborem, kradzieżą. Podstawową ochronę daje <strong>państwo</strong> — przez normy prawne oraz możliwość wyegzekwowania zachowań przez organy (policja, sądy).</p>
+<h4>Własność a posiadanie</h4>
+<ul>
+<li><strong>Własność</strong> — pełne (z wyjątkami) władanie rzeczą: posiadanie, używanie, pobieranie dochodów, zbycie, a także zużycie lub zniszczenie.</li>
+<li><strong>Posiadanie</strong> — używam, ale rzecz nie jest moja (auto kolegi): nie mogę sprzedać, a gdy zniszczę — płacę właścicielowi.</li>
+</ul>
+<div class="note"><b>Z wykładu:</b> pracę magisterską dzień przed obroną możesz posiadać, używać i zniszczyć — jesteś jej autorem. Poprawki promotora to sugestie; decyduje autor.</div>
+<h4>Kultura duchowa vs materialna</h4>
+<ul><li><strong>Duchowa</strong> — ogół dzieł naukowych, literackich i sztuki danego okresu.</li><li><strong>Materialna</strong> — ogół dóbr materialnych i umiejętności produkcyjno-technicznych społeczeństwa.</li></ul>`},
+{no:"II",t:"Trochę historii",h:`
+<img src="cyber_history.png" alt="Prasa drukarska Gutenberga" style="width:100%; max-height:160px; object-fit:contain; border-radius:6px; border:1px solid var(--line); margin:12px 0; box-shadow:0 0 12px rgba(53,231,212,0.15);">
+<h4>Od Gutenberga do statutu</h4>
+<ul>
+<li><strong>1440</strong> — Gutenberg wynajduje prasę drukarską.</li>
+<li><strong>XV w.</strong> — przywileje drukarskie; pierwsi ochroną objęci zostają <strong>księgarze, nie autorzy</strong>.</li>
+<li><strong>Copyright</strong> — tak nazywano przywileje drukarskie w Anglii.</li>
+<li><strong>XVI w.</strong> (Wenecja, 1544) — przywilej księgarza zaczyna zależeć od zgody autora.</li>
+</ul>
+<h4>Pierwsze ustawy autorskie</h4>
+<ul>
+<li><strong>Anglia — Statut Królowej Anny (1710)</strong>: wyłączne prawo autora do decydowania o oddaniu dzieła do druku.</li>
+<li><strong>Francja</strong> (Wolter, Diderot) — 1771 i 1773.</li>
+<li><strong>USA (1790)</strong> — czasowe, wyłączne prawo autorów i wynalazców.</li>
+<li><strong>XIX w.</strong> — rozwój ochrony <strong>własności przemysłowej</strong>.</li>
+</ul>`},
+{no:"III",t:"Konwencje międzynarodowe",h:`
+<img src="cyber_wipo.png" alt="Związek WIPO i Traktaty" style="width:100%; max-height:160px; object-fit:contain; border-radius:6px; border:1px solid var(--line); margin:12px 0; box-shadow:0 0 12px rgba(212,168,87,0.15);">
+<h4>Konwencja paryska (1883)</h4>
+<ul>
+<li>Podpisana <strong>20 marca 1883</strong> — dotyczy <strong>własności przemysłowej</strong>.</li>
+<li>Powołała Międzynarodowy Związek Ochrony Własności Przemysłowej — pierwszą taką organizację (177 państw).</li>
+<li>Polska przystąpiła do Związku w <strong>1919 r.</strong>, samą konwencję podpisała 1931. Spory — Trybunał w Hadze.</li>
+<li>Każde państwo-strona daje obywatelom innych stron <strong>taką samą ochronę</strong> jak swoim.</li>
+</ul>
+<h4>Konwencja berneńska (1886)</h4>
+<ul>
+<li>Podpisana <strong>9 września 1886</strong> — <strong>prawa autorskie</strong>; z inspiracji <strong>Victora Hugo</strong> (autora „Nędzników”).</li>
+<li>Zasady: <strong>minimum ochrony</strong> i <strong>asymilacji</strong> (twórca z innego kraju traktowany na równi).</li>
+<li>Minimalny czas: <strong>życie autora + 50 lat</strong>. Ochrona <strong>automatyczna</strong> — bez zgłoszenia.</li>
+</ul>
+<div class="note"><b>Pułapka:</b> berneńska = <b>min. 50 lat</b>, ale polska ustawa = <b>70 lat</b>. Czytaj, czy pytanie dotyczy konwencji, czy polskiego prawa.</div>
+<h4>WIPO i TRIPS</h4>
+<ul>
+<li><strong>WIPO</strong> — agenda ONZ, siedziba w <strong>Genewie</strong>, konwencja sztokholmska 1967, 192 państwa.</li>
+<li><strong>TRIPS</strong> — porozumienie ws. handlowych aspektów własności intelektualnej, <strong>1994</strong>, załącznik do porozumienia o utworzeniu <strong>WTO</strong>.</li>
+</ul>`},
+{no:"IV",t:"Prawo autorskie w Polsce",h:`
+<ul>
+<li><strong>1918</strong> — Tuwim, Brzechwa i Słonimski powołują <strong>ZAiKS</strong>.</li>
+<li><strong>Ustawa z 29 marca 1926</strong> (Zoll, Litauer) — pierwsza polska ustawa; ochrona <strong>50 lat</strong> po śmierci.</li>
+<li><strong>PRL — nowela 1952</strong>: ograniczenie do <strong>20 lat</strong>; umowy często niekorzystne (prawa na podmioty państwowe).</li>
+</ul>
+<h4>Polskie źródła</h4>
+<ul>
+<li>Ustawy zaborcze — Rosja (1857), Austria (1895), Prusy (1907).</li>
+<li>Pierwsza polska ustawa — 1926 r.</li>
+<li><strong>Ustawa o prawie autorskim i prawach pokrewnych z 4 lutego 1994</strong> (<strong>PrAut</strong>).</li>
+<li><strong>Ustawa — Prawo własności przemysłowej z 2000</strong> (<strong>PrWłPrz</strong>).</li>
+</ul>`},
+{no:"V",t:"Utwór — przedmiot ochrony",h:`
+<div class="law">Art. 1 ust. 1 PrAut: Przedmiotem prawa autorskiego jest każdy przejaw działalności twórczej o indywidualnym charakterze, ustalony w jakiejkolwiek postaci, niezależnie od wartości, przeznaczenia i sposobu wyrażenia (utwór).</div>
+<p>Trzy cechy: <span class="pill">działalność twórcza</span><span class="pill">indywidualny charakter</span><span class="pill">ustalenie</span></p>
+<ul>
+<li><strong>Działalność twórcza</strong> — kreatywność, wkład intelektualny.</li>
+<li><strong>Indywidualny charakter</strong> — niepowtarzalność, <strong>osobiste piętno twórcy</strong>.</li>
+<li><strong>Ustalenie</strong> — uzewnętrznienie tak, by osoby trzecie mogły dowiedzieć się, że utwór istnieje (art. 1 ust. 3 — wtedy powstają prawa).</li>
+</ul>
+<div class="note"><b>Idea ≠ utwór.</b> Idee, procedury, odkrycia, metody — o ile nie zostaną spisane — <b>nie są chronione</b>. Chroniona jest forma, nie pomysł. Pamiętaj: <b>inspiracja ≠ naruszenie</b>.</div>
+<h4>Co może być utworem (katalog otwarty)</h4>
+<ul>
+<li>Słowne, publicystyczne, naukowe, programy komputerowe; plastyczne, fotograficzne, lutnicze (dzwon Tuba Dei), architektoniczne; muzyczne, sceniczne, choreograficzne, audiowizualne.</li>
+<li>Katalog <strong>nie jest zamknięty</strong> — rozstrzyga sąd. SN uznał za utwór m.in. książkę kucharską, instrukcję obsługi, rozkład jazdy.</li>
+<li>Chronione też <strong>opracowania</strong> (tłumaczenie, adaptacja) oraz <strong>zbiory/bazy danych</strong> o twórczym doborze i układzie.</li>
+</ul>`},
+{no:"VI",t:"Twórca — podmiot ochrony",h:`
+<ul>
+<li>Twórcą może być <strong>każda osoba fizyczna</strong> — bez wymogów formalnych, bez rejestracji.</li>
+<li>Także osoba niewykształcona, niepełnoletnia, ubezwłasnowolniona — bez względu na wiek i pochodzenie.</li>
+</ul>
+<h4>Domniemanie autorstwa</h4>
+<p>Za twórcę uznaje się osobę, której <strong>nazwisko uwidoczniono na egzemplarzu</strong> (autor na okładce, podpis malarza) albo której autorstwo podano do publicznej wiadomości.</p>
+<p><strong>Współtwórca</strong> ma <strong>taką samą ochronę</strong> jak twórca — przy dwóch autorach prawa są wspólne.</p>
+<div class="note"><b>Zakres podmiotowy (art. 5):</b> chronione utwory twórcy będącego obywatelem polskim lub UE/EOG; opublikowane po raz pierwszy w RP (lub równocześnie tu i za granicą); opublikowane po raz pierwszy po polsku; albo chronione umową międzynarodową.</div>`},
+{no:"VII",t:"Autorskie prawa osobiste",h:`
+<p>Chronią <strong>więź twórcy z utworem</strong>. Czas <strong>nieograniczony</strong>, są <strong>niezbywalne</strong>, trwają po śmierci twórcy.</p>
+<ul>
+<li>Prawo do <strong>autorstwa</strong> utworu.</li>
+<li>Prawo do oznaczenia <strong>nazwiskiem lub pseudonimem</strong>.</li>
+<li>Prawo do <strong>nadzoru</strong> nad sposobem korzystania.</li>
+<li>Prawo do decydowania o <strong>pierwszym udostępnieniu</strong>.</li>
+<li>Prawo do <strong>nienaruszalności treści i formy</strong>.</li>
+</ul>
+<div class="note"><b>Reprezentacja po śmierci:</b> jeśli twórca nie wskaże osoby — reprezentuje go <b>małżonek</b>, dalej: zstępni (dzieci, wnuki), rodzice, rodzeństwo. Gdy brak — ustala sąd.</div>
+<h4>Plagiat</h4>
+<div class="law">Plagiat = kradzież w jakiejkolwiek formie cudzego utworu lub jego części i przedstawienie pod własnym nazwiskiem.</div>
+<p>Rodzaje: <strong>jawny</strong> (kopia 1:1 pod swoim nazwiskiem), <strong>ukryty</strong> (zmiana słów, ten sam sens, bez cytowania), <strong>funkcjonalny</strong> (tłumaczenie bez podania źródła).</p>
+<h4>Ochrona</h4>
+<ul>
+<li><strong>Niezawinione</strong> (art. 78 ust.1) — żądanie zaniechania, usunięcia skutków.</li>
+<li><strong>Zawinione</strong> — zadośćuczynienie lub suma na cel społeczny.</li>
+<li><strong>Art. 115 PrAut</strong> — przywłaszczenie autorstwa: grzywna, ograniczenie wolności albo pozbawienie wolności <strong>do lat 3</strong>.</li>
+</ul>`},
+{no:"VIII",t:"Autorskie prawa majątkowe",h:`
+<p>Prawa o charakterze ekonomicznym — trzy filary:</p>
+<ul>
+<li>Prawo do <strong>wynagrodzenia</strong> za korzystanie.</li>
+<li>Prawo do <strong>korzystania</strong> z utworu (korzyść materialna lub niematerialna).</li>
+<li>Prawo do <strong>rozporządzania</strong> utworem (dysponowanie, zarządzanie).</li>
+</ul>
+<h4>Przeniesienie</h4>
+<ul><li>Przez <strong>dziedziczenie</strong>.</li><li>Na podstawie <strong>umowy</strong>.</li><li>Przez <strong>przejęcie utworu przez pracodawcę</strong> (utwór pracowniczy).</li></ul>
+<div class="note"><b>Kluczowa liczba:</b> prawa majątkowe <b>gasną z upływem 70 lat</b> — liczone <b>od końca roku</b> śmierci twórcy (przy współautorstwie — od śmierci tego, który przeżył pozostałych). Utwór audiowizualny: od śmierci najpóźniej zmarłej z osób — <b>reżysera, autora scenariusza, dialogów, kompozytora</b> muzyki. Utwór o nieznanym twórcy — od pierwszego rozpowszechnienia.</div>
+<div class="note"><b>Przykład:</b> prawa do „Mein Kampf” wygasły <b>31 grudnia 2015</b> (70 lat od śmierci autora) — od 1.01.2016 w domenie publicznej.</div>`},
+{no:"IX",t:"Licencje",h:`
+<ul>
+<li>Umowa o korzystanie z utworu = <strong>licencja</strong>. Musi być <strong>na piśmie</strong> — ustna nie ma skutków prawnych.</li>
+<li><strong>Wyłączna</strong> — jeden podmiot dostaje wyłączność korzystania.</li>
+<li><strong>Niewyłączna</strong> — twórca może udzielić licencji w tym samym zakresie wielu podmiotom.</li>
+</ul>
+<h4>Czas i terytorium</h4>
+<ul>
+<li>Domyślnie <strong>5 lat</strong>, na terytorium siedziby licencjobiorcy (siedziba w Paryżu → korzystanie we Francji).</li>
+<li>Warunki można zmienić umownie (np. 10 lat). Po terminie licencja <strong>wygasa</strong>.</li>
+</ul>
+<div class="note"><b>Przykład (art. 15(1)):</b> uczelni przysługuje pierwszeństwo publikacji pracy dyplomowej; jeśli nie opublikuje w 6 mies. od obrony — autor może sam (chyba że to część utworu zbiorowego).</div>`},
+{no:"X",t:"Ograniczenia ochrony",h:`
+<h4>Czasowe</h4>
+<p>Prawa majątkowe gasną po <strong>70 latach</strong>; prawa osobiste — bezterminowo.</p>
+<h4>Dozwolony użytek osobisty</h4>
+<p>Wolno — bez zezwolenia twórcy i nieodpłatnie — korzystać z rozpowszechnionego utworu w zakresie własnego użytku osobistego (kupioną książką może swobodnie cieszyć się rodzina).</p>
+<div class="note"><b>Kryterium komercyjności jest decydujące.</b> Cel prywatny/niekomercyjny (z podaniem autora i źródła) bywa dozwolony; cel komercyjny zawsze wymaga zgody twórcy i wynagrodzenia.</div>
+<h4>Cytat</h4>
+<p><strong>Cytat</strong> = dosłowne przytoczenie cudzego utworu. Legalny, gdy: utwór rozpowszechniony, wskazano <strong>autora i źródło</strong>, a cytat <strong>służy celowi</strong> (analiza, polemika).</p>
+<h4>Autoplagiat</h4>
+<p>Formalnie nie da się ukraść własnego utworu, ale autoplagiat prowadzi do <strong>nierzetelności naukowej</strong>, <strong>podwójnej publikacji</strong> i <strong>zawyżania dorobku</strong>.</p>`},
+{no:"XI",t:"Internet a prawo autorskie",h:`
+<img src="cyber_infringement.png" alt="Piractwo i zabezpieczenia" style="width:100%; max-height:160px; object-fit:contain; border-radius:6px; border:1px solid var(--line); margin:12px 0; box-shadow:0 0 12px rgba(255,61,154,0.15);">
+<p>Umieszczenie dzieła na stronie to <strong>publiczne udostępnienie</strong> — dla nieokreślonej liczby osób.</p>
+<h4>Serwery</h4>
+<p><strong>Rozpowszechnienie</strong> (zamieszczanie w sieci) jest <strong>nielegalne</strong>, gdy właściciel serwera udostępnia utwór bez zgody twórcy.</p>
+<h4>Własna strona, cudzy utwór</h4>
+<p>Strona <strong>niekomercyjna</strong> z cudzym obrazem jako tłem — dozwolony użytek, ale trzeba podać <strong>imię, nazwisko twórcy i źródło</strong>. Tło reklamujące <strong>firmę</strong> — cel komercyjny: potrzebna zgoda, umowa i wynagrodzenie. <strong>Kryterium komercyjności decyduje.</strong></p>
+<h4>Ściąganie</h4>
+<div class="law">Zasada: pobieranie — TAK, udostępnianie — NIE.</div>
+<ul>
+<li><strong>Pobieranie</strong> legalne w ramach użytku własnego (film obejrzysz sam, z rodziną, puścisz studentom).</li>
+<li><strong>Udostępnianie</strong> ściągniętych utworów nielegalne — odpłatnie czy nie.</li>
+<li><strong>P2P</strong> (BitTorrent, Pirate Bay): pobierasz i jednocześnie udostępniasz → ściąganie nielegalne = <strong>piractwo</strong>.</li>
+</ul>`},
+{no:"XII",t:"Organizacje zbiorowego zarządzania",h:`
+<img src="cyber_collective.png" alt="Sieć Zbiorowego Zarządzania" style="width:100%; max-height:160px; object-fit:contain; border-radius:6px; border:1px solid var(--line); margin:12px 0; box-shadow:0 0 12px rgba(53,231,212,0.15);">
+<p>Pomagają twórcy zarządzać prawami, zwłaszcza gdy chce być anonimowy. Organizacja zajmie się ochroną dopiero po <strong>podpisaniu umowy</strong> (art. 21). Działają na <strong>zezwolenie ministra kultury</strong>.</p>
+<h4>Zadania</h4>
+<ul><li>Zbiorowy zarząd prawami.</li><li>Zawieranie umów (licencji).</li><li>Pobór, podział i wypłata przychodów.</li><li>Monitoring i dochodzenie ochrony.</li></ul>
+<div class="note"><b>Komisja Prawa Autorskiego:</b> spór twórcy z organizacją idzie najpierw do mediacji; brak ugody — rozstrzyga Komisja.</div>
+<p><span class="pill">ZAiKS</span><span class="pill">ZASP</span><span class="pill">SFP</span><span class="pill">SAFT</span><span class="pill">„Polska Książka”</span></p>`},
+{no:"XIII",t:"Creative Commons",h:`
+<img src="cyber_creative_commons.png" alt="Creative Commons Licencje" style="width:100%; max-height:160px; object-fit:contain; border-radius:6px; border:1px solid var(--line); margin:12px 0; box-shadow:0 0 12px rgba(255,61,154,0.15);">
+<ul>
+<li>Organizacja non-profit, założona <strong>2001</strong> przez <strong>Lawrence'a Lessiga</strong>.</li>
+<li>Daje darmowe narzędzia prawne — twórca sam ustala warunki udostępniania.</li>
+<li>Zasada <strong>„pewne prawa zastrzeżone”</strong> — w kontrze do „wszystkie prawa zastrzeżone”.</li>
+</ul>
+<h4>Cztery warunki</h4>
+<ul><li><strong>Uznanie autorstwa</strong> (BY).</li><li><strong>Użycie niekomercyjne</strong> (NC).</li><li><strong>Na tych samych warunkach</strong> (SA).</li><li><strong>Bez utworów zależnych</strong> (ND).</li></ul>`},
+{no:"XIV",t:"Własność przemysłowa",h:`
+<img src="cyber_patent.png" alt="Patenty i własność przemysłowa" style="width:100%; max-height:160px; object-fit:contain; border-radius:6px; border:1px solid var(--line); margin:12px 0; box-shadow:0 0 12px rgba(212,168,87,0.15);">
+<p>Naczelne pojęcie to <strong>projekt wynalazczy</strong>. Katalog jest <strong>zamknięty</strong>: wynalazki, wzory użytkowe, wzory przemysłowe, topografia układów scalonych, projekty racjonalizatorskie; nadto oznaczenia geograficzne i znaki towarowe.</p>
+<div class="note"><b>Różnica w powstaniu ochrony:</b> prawo autorskie — wystarczy <b>ustalenie</b>. Własność przemysłowa — trzeba <b>zgłoszenia</b> (kto pierwszy zgłosi). Organ: <b>Urząd Patentowy</b>.</div>
+<h4>Wynalazek → patent (20 lat)</h4>
+<p>Rozwiązanie techniczne, <strong>nowe</strong>, o poziomie wynalazczym, nadające się do zastosowania przemysłowego. Wynalazkami <strong>nie są</strong>: odkrycia, teorie, metody matematyczne, ciało ludzkie. Ochrona <strong>20 lat</strong> od zgłoszenia. Patent zbywalny i dziedziczny.</p>
+<h4>Wzór użytkowy → prawo ochronne (10 lat)</h4>
+<p>Nowe, techniczne rozwiązanie dot. kształtu/budowy przedmiotu o trwałej postaci (np. kształt trzepaczki miksera). Musi mieć <strong>cechę techniczną</strong>. Ochrona <strong>10 lat</strong>.</p>
+<h4>Wzór przemysłowy → prawo z rejestracji (25 lat)</h4>
+<p>Nowa, o <strong>indywidualnym charakterze</strong> postać wytworu (linie, kontury, kolor, faktura — np. flakon perfum). <strong>Nie wymaga techniczności</strong>. Ochrona <strong>25 lat</strong>.</p>
+<h4>Znak towarowy → prawo ochronne (10 lat, przedłużalne)</h4>
+<p>Oznaczenie odróżniające towary (logo). Może być wyraz, rysunek, kolor, forma przestrzenna, a nawet <strong>dźwięk</strong>. Ochrona <strong>10 lat</strong>, przedłużalna o kolejne dekady.</p>
+<div class="law">Ściąga: wynalazek → patent 20 lat · wzór użytkowy → 10 lat · wzór przemysłowy → 25 lat · znak towarowy → 10 lat (przedłużalne).</div>`},
+{no:"XV",t:"Kazus Reksia",h:`
+<p>Modelowy kazus — napięcie między prawami osobistymi a majątkowymi oraz polami eksploatacji.</p>
+<ul>
+<li><strong>1967</strong> — pierwszy odcinek; Studio Filmów Rysunkowych, Bielsko-Biała.</li>
+<li><strong>1977</strong> — Lechosław Marszałek przenosi <strong>prawa majątkowe</strong> na SFR.</li>
+<li><strong>1991</strong> — śmierć Marszałka; testament → wdowa.</li>
+<li><strong>2017</strong> — wdowa wszczyna proces o ustalenie praw.</li>
+<li><strong>2021</strong> — I instancja: jedyny właściciel to SFR.</li>
+<li><strong>2025</strong> — II instancja: wdowie przysługują prawa <strong>majątkowe</strong> na <strong>pozafilmowych polach eksploatacji</strong> (gadżety); Studio zachowuje streaming.</li>
+</ul>
+<div class="note"><b>Sedno:</b> umowa z 1977 objęła pola filmowe; postać żyje też poza filmem (merchandising) — tam prawa wróciły do spadkobierczyni.</div>`},
+{no:"XVI",t:"Sztuczna inteligencja a prawo",h:`
+<p>Rdzeń: <strong>AI a ustalenie, kto jest autorem.</strong></p>
+<ul>
+<li><strong>AI nie może być autorem</strong> — twórcą wg polskiego prawa jest <strong>człowiek</strong> (osoba fizyczna).</li>
+<li>Sam wytwór AI <strong>nie jest chroniony</strong> klasycznie — brak osobistego piętna. Granica sporna tam, gdzie istotny jest twórczy wkład człowieka kierującego narzędziem.</li>
+<li>Za treść wygenerowaną przez AI odpowiada <strong>użytkownik</strong>.</li>
+</ul>
+<h4>Praca z AI</h4>
+<ul><li>Realny wkład własny; dokładne <strong>oznaczenie</strong> fragmentów z AI; we wstępie — co i jak użyto. Rozstrzygane indywidualnie.</li></ul>
+<div class="note"><b>Łącznik:</b> wraca zasada <b>inspiracja ≠ naruszenie</b> — ale ustalenie i indywidualny charakter musi nadać człowiek.</div>
+<h4>JSA</h4>
+<p><strong>JSA</strong> (Jednolity System Antyplagiatowy) nie stwierdza plagiatu — wskazuje tylko <strong>prawdopodobieństwo</strong>; ocenia człowiek (promotor/recenzent).</p>`}
+];
+
+/* ===== KAFELKI ===== */
+const CATC={Czas:"#35e7d4",Przemysłowa:"#d4a857",Utwór:"#ff3d9a",Twórca:"#8ab4ff",Naruszenia:"#ff7a45","Konwencje":"#b07bff",Internet:"#4ee6a0",Licencje:"#f0cd82","Creative Commons":"#ff5fa8",Organizacje:"#5fd0ff"};
+const TILES=[
+{cat:"Czas",term:"70 lat",short:"Prawa majątkowe",full:"Gasną z upływem 70 lat — od końca roku śmierci twórcy (przy współautorstwie: tego, który przeżył pozostałych)."},
+{cat:"Czas",term:"Bezterminowo",short:"Prawa osobiste",full:"Czas nieograniczony, niezbywalne; należą do twórcy i jego reprezentantów również po śmierci."},
+{cat:"Czas",term:"50 lat",short:"Minimum berneńskie",full:"Konwencja berneńska gwarantuje minimum: życie autora + 50 lat. Polska daje 70."},
+{cat:"Czas",term:"5 lat",short:"Domyślny czas licencji",full:"Licencja domyślnie uprawnia do korzystania przez 5 lat, na terytorium siedziby licencjobiorcy."},
+{cat:"Przemysłowa",term:"20 lat",short:"Patent na wynalazek",full:"Wynalazek chroniony patentem 20 lat od zgłoszenia w Urzędzie Patentowym. Patent zbywalny i dziedziczny."},
+{cat:"Przemysłowa",term:"10 lat",short:"Wzór użytkowy / znak towarowy",full:"Prawo ochronne na wzór użytkowy: 10 lat. Znak towarowy: 10 lat, przedłużalne na kolejne dekady."},
+{cat:"Przemysłowa",term:"25 lat",short:"Wzór przemysłowy",full:"Prawo z rejestracji wzoru przemysłowego — 25 lat. Nie wymaga cechy techniczności."},
+{cat:"Przemysłowa",term:"Urząd Patentowy",short:"Główny organ",full:"Tu dokonuje się zgłoszeń; pierwszeństwo ustala data zgłoszenia (kto pierwszy zgłosi)."},
+{cat:"Utwór",term:"Art. 1 ust. 1",short:"Definicja utworu",full:"Każdy przejaw działalności twórczej o indywidualnym charakterze, ustalony w jakiejkolwiek postaci, niezależnie od wartości, przeznaczenia i sposobu wyrażenia."},
+{cat:"Utwór",term:"3 cechy",short:"Twórczość · indywidualność · ustalenie",full:"Działalność twórcza, indywidualny charakter (osobiste piętno) i ustalenie (uzewnętrznienie wobec osób trzecich)."},
+{cat:"Utwór",term:"Idea ≠ utwór",short:"Co nie jest chronione",full:"Idee, procedury, odkrycia, metody — o ile nie zostaną spisane — nie są chronione. Chroniona jest forma, nie pomysł."},
+{cat:"Utwór",term:"Ustalenie",short:"Moment powstania praw",full:"Prawa powstają w chwili ustalenia (art. 1 ust. 3) — gdy o utworze mogą dowiedzieć się osoby inne niż twórca."},
+{cat:"Twórca",term:"Każda osoba fizyczna",short:"Kto może być twórcą",full:"Bez wymogów formalnych, bez rejestracji. Także osoba niewykształcona, niepełnoletnia, ubezwłasnowolniona."},
+{cat:"Twórca",term:"Domniemanie autorstwa",short:"Kogo uznaje się za twórcę",full:"Osobę, której nazwisko uwidoczniono na egzemplarzu lub której autorstwo podano do publicznej wiadomości."},
+{cat:"Twórca",term:"AI ≠ autor",short:"Sztuczna inteligencja",full:"AI nie może być autorem — twórcą jest człowiek. Za treść wygenerowaną przez AI odpowiada użytkownik."},
+{cat:"Naruszenia",term:"Plagiat",short:"Kradzież autorstwa",full:"Przywłaszczenie cudzego utworu i przedstawienie pod własnym nazwiskiem. Rodzaje: jawny, ukryty, funkcjonalny."},
+{cat:"Naruszenia",term:"Art. 115 — do 3 lat",short:"Przepis karny",full:"Przywłaszczenie autorstwa lub wprowadzenie w błąd co do autorstwa: grzywna, ograniczenie albo pozbawienie wolności do lat 3."},
+{cat:"Naruszenia",term:"Cytat",short:"Dosłowne przytoczenie",full:"Legalny, gdy: utwór rozpowszechniony, wskazano autora i źródło, a cytat służy celowi (analiza, polemika)."},
+{cat:"Naruszenia",term:"JSA",short:"System antyplagiatowy",full:"Nie stwierdza plagiatu — wskazuje tylko prawdopodobieństwo. Ocenia człowiek (promotor/recenzent)."},
+{cat:"Konwencje",term:"Berneńska 1886",short:"Prawa autorskie",full:"Podpisana 9.09.1886, z inspiracji Victora Hugo. Zasady: minimum ochrony i asymilacji. Ochrona automatyczna."},
+{cat:"Konwencje",term:"Paryska 1883",short:"Własność przemysłowa",full:"Podpisana 20.03.1883. Powołała Międzynarodowy Związek Ochrony Własności Przemysłowej. Polska w Związku od 1919."},
+{cat:"Konwencje",term:"WIPO / TRIPS",short:"Genewa · 1994 (WTO)",full:"WIPO — agenda ONZ w Genewie (konw. sztokholmska 1967). TRIPS — porozumienie z 1994, załącznik do utworzenia WTO."},
+{cat:"Internet",term:"Pobieranie TAK",short:"Udostępnianie NIE",full:"Ściąganie legalne w ramach użytku własnego. Nielegalne jest dalsze udostępnianie — odpłatne czy nie."},
+{cat:"Internet",term:"P2P = piractwo",short:"BitTorrent, Pirate Bay",full:"W P2P pobierasz i udostępniasz jednocześnie — dlatego ściąganie z takich sieci jest nielegalne."},
+{cat:"Creative Commons",term:"Pewne prawa zastrzeżone",short:"Idea CC (Lessig, 2001)",full:"Creative Commons w kontrze do „wszystkie prawa zastrzeżone”. 4 warunki: BY, NC, SA, ND."}
+];
+
+/* ===== FISZKI ===== */
+const CARDS=[
+{tag:"Czas",q:"Ile lat po śmierci twórcy gasną prawa majątkowe (PL)?",a:"70 lat — od końca roku, w którym nastąpiła śmierć twórcy."},
+{tag:"Czas",q:"Jak długo trwają autorskie prawa osobiste?",a:"Bezterminowo — czas nieograniczony, niezbywalne; trwają po śmierci twórcy."},
+{tag:"Czas",q:"Minimalny czas ochrony wg konwencji berneńskiej?",a:"Życie autora + 50 lat po jego śmierci."},
+{tag:"Czas",q:"Domyślny czas trwania licencji bez innych ustaleń?",a:"5 lat, na terytorium siedziby licencjobiorcy."},
+{tag:"Konwencje",q:"Z inspiracji którego pisarza powstała konwencja berneńska?",a:"Victora Hugo. Podpisana 9 września 1886 r."},
+{tag:"Konwencje",q:"Czego dotyczy konwencja paryska z 1883 r.?",a:"Ochrony własności przemysłowej. Powołała Międzynarodowy Związek Ochrony Własności Przemysłowej."},
+{tag:"Konwencje",q:"Gdzie ma siedzibę WIPO i z czym wiąże się TRIPS?",a:"WIPO — Genewa (agenda ONZ). TRIPS — porozumienie z 1994, załącznik do utworzenia WTO."},
+{tag:"Utwór",q:"Podaj definicję utworu (art. 1 ust. 1 PrAut).",a:"Każdy przejaw działalności twórczej o indywidualnym charakterze, ustalony w jakiejkolwiek postaci, niezależnie od wartości, przeznaczenia i sposobu wyrażenia."},
+{tag:"Utwór",q:"Jakie trzy cechy musi mieć utwór?",a:"Działalność twórcza, indywidualny charakter (osobiste piętno) i ustalenie utworu."},
+{tag:"Utwór",q:"Co to jest „ustalenie utworu”?",a:"Moment, w którym o utworze mogą dowiedzieć się osoby inne niż twórca (art. 1 ust. 3). Wtedy powstają prawa."},
+{tag:"Utwór",q:"Czy idea/pomysł jest chroniony?",a:"Nie — dopóki nie zostanie wyrażony i ustalony. Chroniona jest forma, nie pomysł."},
+{tag:"Twórca",q:"Kto może być twórcą?",a:"Każda osoba fizyczna, bez wymogów formalnych — także niewykształcona, niepełnoletnia, ubezwłasnowolniona."},
+{tag:"Twórca",q:"Na czym polega domniemanie autorstwa?",a:"Za twórcę uznaje się osobę, której nazwisko uwidoczniono na egzemplarzu lub której autorstwo podano publicznie."},
+{tag:"Twórca",q:"Czy AI może być autorem wg polskiego prawa?",a:"Nie — twórcą jest wyłącznie człowiek. Za treść AI odpowiada użytkownik."},
+{tag:"Prawa osobiste",q:"Wymień autorskie prawa osobiste.",a:"Prawo do: autorstwa, oznaczenia nazwiskiem/pseudonimem, nadzoru, decydowania o pierwszym udostępnieniu, nienaruszalności treści i formy."},
+{tag:"Prawa osobiste",q:"Kto reprezentuje prawa osobiste po śmierci twórcy (gdy nie wskazał osoby)?",a:"Małżonek, dalej: zstępni, rodzice, rodzeństwo. Gdy brak — ustala sąd."},
+{tag:"Prawa osobiste",q:"Co to jest plagiat i jakie ma rodzaje?",a:"Kradzież cudzego utworu i przedstawienie pod własnym nazwiskiem. Rodzaje: jawny, ukryty, funkcjonalny."},
+{tag:"Prawa osobiste",q:"Kara za przywłaszczenie autorstwa (art. 115)?",a:"Grzywna, ograniczenie wolności albo pozbawienie wolności do lat 3."},
+{tag:"Prawa majątkowe",q:"Wymień trzy prawa majątkowe.",a:"Prawo do wynagrodzenia, do korzystania z utworu, do rozporządzania utworem."},
+{tag:"Prawa majątkowe",q:"Jak przechodzą prawa majątkowe na inne osoby?",a:"Przez dziedziczenie, umowę oraz przejęcie utworu przez pracodawcę."},
+{tag:"Prawa majątkowe",q:"Od kiedy liczy się 70 lat przy utworze audiowizualnym?",a:"Od śmierci najpóźniej zmarłej z osób: reżysera, autora scenariusza, dialogów, kompozytora muzyki."},
+{tag:"Licencje",q:"W jakiej formie musi być licencja?",a:"Na piśmie. Ustna nie ma skutków prawnych."},
+{tag:"Licencje",q:"Czym różni się licencja wyłączna od niewyłącznej?",a:"Wyłączna — jeden podmiot ma wyłączność. Niewyłączna — twórca może udzielić jej wielu podmiotom."},
+{tag:"Internet",q:"Jaka jest zasada ściągania z internetu?",a:"Pobieranie — TAK (użytek własny). Udostępnianie — NIE."},
+{tag:"Internet",q:"Dlaczego ściąganie z P2P jest nielegalne?",a:"Bo w P2P jednocześnie pobierasz i udostępniasz — to piractwo internetowe."},
+{tag:"Przemysłowa",q:"Wynalazek — jakie prawo i na ile lat?",a:"Patent, 20 lat od zgłoszenia w Urzędzie Patentowym."},
+{tag:"Przemysłowa",q:"Wzór użytkowy — jakie prawo i na ile lat?",a:"Prawo ochronne, 10 lat. Musi mieć cechę techniczną."},
+{tag:"Przemysłowa",q:"Wzór przemysłowy — jakie prawo i na ile lat?",a:"Prawo z rejestracji, 25 lat. Nie wymaga techniczności."},
+{tag:"Przemysłowa",q:"Znak towarowy — jakie prawo i na ile lat?",a:"Prawo ochronne, 10 lat — przedłużalne. Może nim być nawet dźwięk."},
+{tag:"Przemysłowa",q:"Jak powstaje ochrona w prawie własności przemysłowej?",a:"Przez zgłoszenie w Urzędzie Patentowym (kto pierwszy zgłosi). W prawie autorskim wystarczy ustalenie."},
+{tag:"Creative Commons",q:"Jaką zasadę wyznaje Creative Commons i kto ją założył?",a:"„Pewne prawa zastrzeżone”. Założył Lawrence Lessig w 2001 r. Warunki: BY, NC, SA, ND."},
+{tag:"Polska",q:"Jak nazywa się i z którego roku jest podstawowa polska ustawa?",a:"Ustawa o prawie autorskim i prawach pokrewnych z 4 lutego 1994 r. (PrAut)."},
+{tag:"Polska",q:"Do ilu lat skrócono ochronę w PRL i kto założył ZAiKS?",a:"W PRL (1952) do 20 lat. ZAiKS założyli w 1918 Tuwim, Brzechwa i Słonimski."},
+{tag:"Organizacje",q:"Na czyje zezwolenie działają organizacje zbiorowego zarządzania?",a:"Ministra właściwego ds. kultury. Przykłady: ZAiKS, ZASP, SFP, SAFT, „Polska Książka”."}
+];
+
+/* ===== TEST (pula 45) ===== */
+const POOL=[
+{cat:"Czas",q:"Ile lat po śmierci twórcy gasną prawa majątkowe wg polskiej ustawy?",o:["50 lat","70 lat","20 lat","Nigdy"],c:1,e:"Polska ustawa: 70 lat (berneńska daje minimum 50 — pułapka)."},
+{cat:"Historia",q:"Który akt jako pierwszy w Anglii dał autorowi wyłączne prawo do druku?",o:["Konwencja paryska","Statut Królowej Anny (1710)","Konwencja berneńska","Ustawa PrAut"],c:1,e:"Statut Królowej Anny z 1710 r."},
+{cat:"Kazus",q:"Reksio — komu wg wyroku z 2025 r. przysługują prawa majątkowe na pozafilmowych polach eksploatacji?",o:["Studiu Filmów Rysunkowych","Wdowie po L. Marszałku","Skarbowi Państwa","Nikomu — domena publiczna"],c:1,e:"II instancja (2025) przyznała wdowie prawa na pozafilmowych polach (gadżety)."},
+{cat:"Przemysłowa",q:"Ile lat trwa ochrona wynalazku z patentu?",o:["10 lat","25 lat","20 lat","70 lat"],c:2,e:"Patent: 20 lat od zgłoszenia w UP."},
+{cat:"Utwór",q:"Co oznacza „ustalenie utworu”?",o:["Rejestrację w urzędzie","Moment, w którym o utworze mogą dowiedzieć się inne osoby","Publikację w internecie","Podpisanie licencji"],c:1,e:"Ustalenie (art. 1 ust. 3) = uzewnętrznienie; wtedy powstają prawa."},
+{cat:"Prawa",q:"Która z poniższych NIE jest prawem osobistym?",o:["Prawo do autorstwa","Prawo do nienaruszalności treści i formy","Prawo do wynagrodzenia za korzystanie","Prawo do oznaczenia nazwiskiem"],c:2,e:"Prawo do wynagrodzenia jest MAJĄTKOWE."},
+{cat:"Internet",q:"Ściąganie z internetu wg polskiego prawa…",o:["jest zawsze nielegalne","pobieranie legalne, udostępnianie nie","legalne tylko za zgodą twórcy","legalne tylko komercyjnie"],c:1,e:"Pobieranie TAK (użytek własny), udostępnianie NIE."},
+{cat:"Przemysłowa",q:"Ile lat trwa prawo z rejestracji wzoru przemysłowego?",o:["10 lat","20 lat","25 lat","5 lat"],c:2,e:"Wzór przemysłowy → 25 lat."},
+{cat:"Twórca",q:"Kto może być twórcą?",o:["Tylko osoba pełnoletnia i wykształcona","Tylko osoba, która zarejestrowała dzieło","Każda osoba fizyczna, bez wymogów formalnych","Również AI"],c:2,e:"Każda osoba fizyczna; AI nie może być autorem."},
+{cat:"Creative Commons",q:"Jaką zasadę wyznaje Creative Commons?",o:["wszystkie prawa zastrzeżone","żadnych praw zastrzeżonych","pewne prawa zastrzeżone","prawa zastrzeżone dla państwa"],c:2,e:"CC: „pewne prawa zastrzeżone”."},
+{cat:"Konwencje",q:"Z inspiracji którego pisarza powstała konwencja berneńska?",o:["Aleksandra Dumasa","Victora Hugo","Honoré de Balzaca","Woltera"],c:1,e:"Victor Hugo; konwencja z 9.09.1886."},
+{cat:"Konwencje",q:"Minimalny czas ochrony wg konwencji berneńskiej to:",o:["życie autora + 70 lat","życie autora + 50 lat","20 lat","100 lat"],c:1,e:"Berneńska: minimum życie + 50 lat."},
+{cat:"Naruszenia",q:"Czym jest plagiat?",o:["Inspiracją cudzym dziełem","Cytowaniem z podaniem źródła","Przywłaszczeniem cudzego utworu i przedstawieniem pod własnym nazwiskiem","Tłumaczeniem utworu"],c:2,e:"Plagiat to kradzież autorstwa."},
+{cat:"Przemysłowa",q:"Który urząd jest głównym organem własności przemysłowej w Polsce?",o:["Sąd Najwyższy","Urząd Patentowy","Ministerstwo Kultury","ZAiKS"],c:1,e:"Urząd Patentowy — tu dokonuje się zgłoszeń."},
+{cat:"Licencje",q:"Umowa licencyjna o korzystanie z utworu:",o:["może być ustna","musi być na piśmie, inaczej brak skutków prawnych","nie wymaga formy","jest zawsze bezterminowa"],c:1,e:"Forma pisemna konieczna; domyślnie 5 lat."},
+{cat:"AI",q:"Czy AI może być autorem utworu wg polskiego prawa?",o:["Tak, jeśli użytkownik to zaznaczy","Nie — twórcą jest wyłącznie człowiek","Tak, AI ma pełnię praw","Tylko jako wzór przemysłowy"],c:1,e:"Twórcą jest człowiek; za wytwór AI odpowiada użytkownik."},
+{cat:"Przemysłowa",q:"Ile lat trwa prawo ochronne na wzór użytkowy?",o:["20 lat","25 lat","10 lat","5 lat"],c:2,e:"Wzór użytkowy → 10 lat; musi mieć cechę techniczną."},
+{cat:"Przemysłowa",q:"Na jaki okres przyznaje się prawo ochronne na znak towarowy?",o:["10 lat (przedłużalne)","20 lat","25 lat","bezterminowo"],c:0,e:"Znak towarowy → 10 lat, przedłużalne."},
+{cat:"Polska",q:"W którym roku powstał ZAiKS?",o:["1918","1926","1994","1900"],c:0,e:"1918 — Tuwim, Brzechwa, Słonimski."},
+{cat:"Polska",q:"Z którego roku jest pierwsza polska ustawa o prawie autorskim?",o:["1918","1926","1952","1994"],c:1,e:"1926 (Zoll, Litauer); ochrona 50 lat."},
+{cat:"Polska",q:"Do ilu lat skrócono ochronę praw autorskich w PRL?",o:["50 lat","20 lat","70 lat","10 lat"],c:1,e:"Nowela 1952 — 20 lat."},
+{cat:"Historia",q:"W którym roku Gutenberg wynalazł prasę drukarską?",o:["1440","1710","1492","1386"],c:0,e:"Ok. 1440."},
+{cat:"Historia",q:"Kogo w XV w. objęto ochroną prawną jako pierwszych?",o:["autorów","księgarzy/drukarzy","wynalazców","malarzy"],c:1,e:"Najpierw drukarzy/księgarzy, nie autorów."},
+{cat:"Konwencje",q:"Gdzie ma siedzibę WIPO?",o:["Genewa","Haga","Berno","Paryż"],c:0,e:"WIPO — Genewa, agenda ONZ."},
+{cat:"Konwencje",q:"TRIPS (1994) jest powiązane z:",o:["WTO","ONZ","UE","NATO"],c:0,e:"TRIPS — załącznik do porozumienia o utworzeniu WTO."},
+{cat:"Twórca",q:"Domniemanie autorstwa — za twórcę uznaje się:",o:["osobę, której nazwisko uwidoczniono na egzemplarzu","pierwszego nabywcę","wydawcę","drukarza"],c:0,e:"Tego, czyje nazwisko widnieje na egzemplarzu lub podano publicznie."},
+{cat:"Prawa",q:"Kto w 1. kolejności reprezentuje prawa osobiste po śmierci twórcy (gdy nie wskazał osoby)?",o:["małżonek","Skarb Państwa","wydawca","sąd od razu"],c:0,e:"Małżonek; dalej zstępni, rodzice, rodzeństwo."},
+{cat:"Czas",q:"Od kiedy liczy się 70 lat ochrony praw majątkowych?",o:["od dnia powstania utworu","od końca roku śmierci twórcy","zawsze od pierwszej publikacji","od rejestracji"],c:1,e:"Od końca roku, w którym zmarł twórca."},
+{cat:"Czas",q:"Przy utworze audiowizualnym 70 lat liczy się od śmierci:",o:["producenta","najpóźniej zmarłego z: reżysera, scenarzysty, autora dialogów, kompozytora","aktora głównego","montażysty"],c:1,e:"Od najpóźniej zmarłej z tych czterech osób."},
+{cat:"Czas",q:"Kiedy wygasły prawa majątkowe do „Mein Kampf”?",o:["31.12.2015","2020","1995","nie wygasły"],c:0,e:"70 lat od śmierci autora — 31.12.2015."},
+{cat:"Naruszenia",q:"Cytat jest legalny, gdy:",o:["poda się autora i źródło oraz służy celowi","jest krótszy niż 100 słów","dotyczy utworu naukowego","autor nie żyje"],c:0,e:"Warunki: rozpowszechnienie, autor + źródło, cel."},
+{cat:"Naruszenia",q:"Plagiat funkcjonalny to:",o:["tłumaczenie cudzego utworu bez podania źródła","kopia 1:1","inspiracja","cytat z przypisem"],c:0,e:"Tłumaczenie bez wskazania źródła."},
+{cat:"Naruszenia",q:"System antyplagiatowy JSA:",o:["sam stwierdza plagiat","wskazuje tylko prawdopodobieństwo, ocenia człowiek","blokuje obronę","tworzy przypisy"],c:1,e:"JSA daje prawdopodobieństwo; ocenia promotor/recenzent."},
+{cat:"Organizacje",q:"Organizacje zbiorowego zarządzania działają na:",o:["zezwolenie ministra kultury","zgodę sądu","wpis do KRS","licencję WIPO"],c:0,e:"Zezwolenie ministra ds. kultury."},
+{cat:"Creative Commons",q:"Kto założył Creative Commons (2001)?",o:["Lawrence Lessig","Richard Stallman","Tim Berners-Lee","Victor Hugo"],c:0,e:"Lawrence Lessig, 2001."},
+{cat:"Konwencje",q:"Konwencja paryska (1883) dotyczy:",o:["własności przemysłowej","praw autorskich","praw pokrewnych","domeny publicznej"],c:0,e:"Własności przemysłowej."},
+{cat:"Przemysłowa",q:"W prawie własności przemysłowej ochrona powstaje przez:",o:["zgłoszenie w Urzędzie Patentowym","samo ustalenie","publikację","sprzedaż"],c:0,e:"Przez zgłoszenie (kto pierwszy zgłosi)."},
+{cat:"Utwór",q:"Sama idea/pomysł jest:",o:["chroniona od powstania","nie jest chroniona, dopóki nie zostanie wyrażona/ustalona","chroniona 70 lat","chroniona patentem"],c:1,e:"Chroniona jest forma, nie idea."},
+{cat:"Twórca",q:"Współtwórca utworu ma ochronę:",o:["taką samą jak twórca","o połowę mniejszą","tylko majątkową","żadną"],c:0,e:"Taką samą; prawa są wspólne."},
+{cat:"Licencje",q:"Domyślny czas licencji bez innych ustaleń to:",o:["5 lat","10 lat","bezterminowo","1 rok"],c:0,e:"5 lat, terytorium siedziby licencjobiorcy."},
+{cat:"Utwór",q:"Który z poniższych SN uznał za utwór?",o:["książkę kucharską / instrukcję obsługi / rozkład jazdy","wzór matematyczny","metodę naukową","samą ideę filmu"],c:0,e:"Katalog otwarty — SN uznał m.in. te przykłady."},
+{cat:"Przemysłowa",q:"Wzór użytkowy różni się od przemysłowego tym, że:",o:["musi mieć charakter techniczny","jest ładniejszy","trwa dłużej","nie wymaga zgłoszenia"],c:0,e:"Wzór użytkowy ma cechę techniczną; przemysłowy — estetyczną."},
+{cat:"AI",q:"Za treść wygenerowaną przez AI odpowiada:",o:["użytkownik","model AI","twórca modelu","nikt"],c:0,e:"Odpowiedzialność po stronie użytkownika."},
+{cat:"Przemysłowa",q:"Znakiem towarowym może być nawet:",o:["dźwięk","wyłącznie słowo","wyłącznie logo graficzne","tylko kolor"],c:0,e:"Także dźwięk, kolor, forma przestrzenna."},
+{cat:"Prawa",q:"Autorskie prawa osobiste są:",o:["niezbywalne i bezterminowe","zbywalne","ograniczone do 70 lat","dziedziczone tylko przez 20 lat"],c:0,e:"Niezbywalne, czas nieograniczony."}
+];
+
+/* ===== KAZUSY ===== */
+const CASES=[
+{badge:"Kazus modelowy",title:"Pies Reksio — pola eksploatacji",
+scen:"L. Marszałek, autor postaci Reksia, w 1977 r. przeniósł prawa majątkowe na Studio Filmów Rysunkowych. Po jego śmierci (1991) testament wskazał wdowę. W 2017 wdowa pozwała o ustalenie praw; I instancja (2021) uznała za właściciela Studio. Sprawa trafiła do II instancji.",
+hints:["O jakie prawa toczy się spór — osobiste czy majątkowe?","Co dokładnie objęła umowa z 1977 r.?","Czym są „pola eksploatacji”?","Jak rozstrzygnąć kolizję Studio vs spadkobierczyni?"],
+ans:"<p>Spór dotyczy praw <strong>majątkowych</strong> (osobiste są niezbywalne i zostają przy twórcy). Umowa z 1977 r. przeniosła prawa związane z <strong>produkcją filmową</strong>.</p><p>Kluczowa jest koncepcja <strong>pól eksploatacji</strong>: postać żyje też poza filmem (merchandising). Tych pól umowa nie obejmowała.</p><p><strong>Wyrok II instancji (2025):</strong> wdowie przysługują prawa majątkowe na <strong>pozafilmowych polach</strong>; Studio zachowuje streaming. Wniosek: zakres przeniesienia praw czyta się ściśle — czego umowa nie wymieniła, zostaje przy twórcy/spadkobiercach.</p>"},
+{badge:"Kazus · internet",title:"Strona Pana Kowalskiego",
+scen:"Pan Kowalski używa cudzego obrazu jako tła: (A) prywatnej, niekomercyjnej strony hobbystycznej; (B) strony reklamującej usługi jego firmy malarskiej. Oceń legalność obu.",
+hints:["Które kryterium rozstrzyga?","Co to dozwolony użytek osobisty?","Co musi zrobić, by było legalnie?","Co zmienia cel komercyjny?"],
+ans:"<p>Rozstrzyga <strong>kryterium komercyjności</strong>.</p><p><strong>(A) niekomercyjna:</strong> dozwolony użytek osobisty — dopuszczalny, ale trzeba podać <strong>imię, nazwisko twórcy i źródło</strong>.</p><p><strong>(B) reklama firmy:</strong> cel <strong>komercyjny</strong> — poza dozwolonym użytkiem. Konieczna <strong>zgoda twórcy</strong>, umowa i <strong>wynagrodzenie</strong>.</p>"},
+{badge:"Kazus · ustalenie",title:"Dwaj piosenkarze w studiu",
+scen:"Dwaj piosenkarze piszą piosenkę i wykonują ją: (A) sami w pustym studiu; (B) przed rodzinami. Czy powstały prawa autorskie?",
+hints:["Co jest warunkiem powstania praw?","Na czym polega uzewnętrznienie?","Czy ktoś inny niż twórcy mógł się dowiedzieć?"],
+ans:"<p>Prawa powstają w chwili <strong>ustalenia</strong> — gdy o utworze mogą dowiedzieć się osoby <strong>inne niż twórca</strong>.</p><p><strong>(A) sami:</strong> prawa <strong>NIE</strong> powstają — brak uzewnętrznienia.</p><p><strong>(B) przy rodzinach:</strong> prawa <strong>TAK</strong> powstają — utwór został ustalony.</p><p>Analogicznie: piosenka na YouTube z 0 wyświetleń — prawa już istnieją.</p>"},
+{badge:"Kazus · AI",title:"Praca wygenerowana przez AI",
+scen:"Student oddaje pracę, której znaczną część wygenerował model AI z jego poleceń. Twierdzi, że skoro wpisywał polecenia, jest jedynym autorem i praca jest chroniona. Oceń.",
+hints:["Kto może być twórcą?","Czy wytwór AI jest utworem?","Kto odpowiada za treść AI?","Co z wkładem własnym i oznaczeniem?"],
+ans:"<p>Twórcą może być <strong>wyłącznie człowiek</strong>. Sam wytwór AI — bez osobistego piętna — <strong>nie jest chroniony</strong> klasycznie.</p><p>Za treść AI <strong>odpowiada użytkownik</strong>. Ochronę rozważa się tam, gdzie istotny jest <strong>twórczy wkład człowieka</strong> nadającego indywidualny charakter — i tu biegnie sporna granica.</p><p>Praktycznie: realny wkład własny, <strong>oznaczenie</strong> fragmentów z AI, wskazanie we wstępie. Wraca zasada: <strong>inspiracja ≠ naruszenie</strong>, ale ustalenie musi nadać człowiek.</p>"},
+{badge:"Kazus · piractwo",title:"Film z torrenta",
+scen:"Marek ściąga film przez BitTorrent, potem (a) ogląda z rodziną, (b) wrzuca plik grupie 200 znajomych. Oceń legalność obu zachowań i samego pobrania.",
+hints:["Zasada: pobieranie vs udostępnianie?","Jak działa P2P?","Gdzie kończy się użytek własny?"],
+ans:"<p><strong>Sam BitTorrent:</strong> w P2P pobierając <strong>jednocześnie udostępniasz</strong> — dlatego ściąganie z takich sieci jest <strong>nielegalne</strong> (piractwo).</p><p><strong>(a) z rodziną:</strong> mieści się w <strong>dozwolonym użytku własnym</strong>.</p><p><strong>(b) grupa 200 osób:</strong> to <strong>udostępnianie</strong> — nielegalne; granica użytku przekroczona.</p>"},
+{badge:"Kazus · plagiat",title:"Przerobiony akapit",
+scen:"Studentka przepisuje akapit z książki, zmienia szyk i kilka słów (ten sam sens) i wstawia do pracy bez przypisu i cudzysłowu. Zakwalifikuj i podaj konsekwencje.",
+hints:["Cytat czy plagiat?","Jaki rodzaj plagiatu?","Sankcje cywilne i karne?"],
+ans:"<p>To <strong>plagiat ukryty</strong> — zmiana słów przy zachowaniu sensu, bez cytowania. Gdyby zacytowała i podała autora oraz źródło, byłby to legalny <strong>cytat</strong>.</p><p><strong>Karnie:</strong> art. 115 — grzywna, ograniczenie albo pozbawienie wolności <strong>do lat 3</strong>.</p><p><strong>Cywilnie:</strong> zaniechanie, usunięcie skutków, przeprosiny, zadośćuczynienie; w warunkach akademickich — odpowiedzialność dyscyplinarna; JSA wskaże prawdopodobieństwo, ocenia człowiek.</p>"}
+];
+
+/* ===== ESENCJA: dane ===== */
+const WHEEL=[
+ {v:"70",u:"lat",lab:"Prawa majątkowe",d:"<b>70 lat</b> — autorskie prawa majątkowe gasną z upływem 70 lat, liczonych od końca roku śmierci twórcy."},
+ {v:"∞",u:"",lab:"Prawa osobiste",d:"<b>Bezterminowo</b> — prawa osobiste są niezbywalne i trwają również po śmierci twórcy."},
+ {v:"50",u:"lat",lab:"Min. berneńskie",d:"<b>50 lat</b> — minimum konwencji berneńskiej (życie autora + 50). Polska daje 70."},
+ {v:"20",u:"lat",lab:"Patent",d:"<b>20 lat</b> — ochrona wynalazku z patentu, od zgłoszenia w Urzędzie Patentowym."},
+ {v:"25",u:"lat",lab:"Wzór przemysł.",d:"<b>25 lat</b> — prawo z rejestracji wzoru przemysłowego (postać estetyczna)."},
+ {v:"10",u:"lat",lab:"Wzór uż. / znak",d:"<b>10 lat</b> — wzór użytkowy (prawo ochronne) oraz znak towarowy (przedłużalny)."},
+ {v:"1886",u:"",lab:"Berneńska",d:"<b>1886</b> — konwencja berneńska (9.09), prawa autorskie, inspiracja Victora Hugo."},
+ {v:"1994",u:"",lab:"PrAut",d:"<b>1994</b> — polska ustawa o prawie autorskim i prawach pokrewnych (4 lutego)."}
+];
+const DUR=[
+ {y:10,lab:"Wzór użytkowy",sub:"prawo ochronne"},
+ {y:10,lab:"Znak towarowy",sub:"prawo ochronne · przedłużalne"},
+ {y:20,lab:"Patent (wynalazek)",sub:"od zgłoszenia"},
+ {y:25,lab:"Wzór przemysłowy",sub:"prawo z rejestracji"},
+ {y:50,lab:"Min. berneńskie",sub:"życie autora + 50",mark:true},
+ {y:70,lab:"Prawa majątkowe",sub:"od końca roku śmierci",hi:true}
+];
+const TL=[
+ {y:"1440",t:"Prasa drukarska Gutenberga"},
+ {y:"1710",t:"Statut Królowej Anny (Anglia)"},
+ {y:"1883",t:"Konwencja paryska — wł. przemysłowa"},
+ {y:"1886",t:"Konwencja berneńska — prawa autorskie"},
+ {y:"1918",t:"Powstaje ZAiKS"},
+ {y:"1926",t:"Pierwsza polska ustawa autorska"},
+ {y:"1994",t:"Ustawa PrAut + TRIPS"},
+ {y:"2000",t:"Prawo własności przemysłowej"}
+];
+const ARK=[
+ "Pamiętaj liczby-bliźniaki: <b>wzór użytkowy</b> i <b>znak towarowy</b> to po <b>10 lat</b> — ale znak można przedłużać w nieskończoność.",
+ "Najczęstsza pułapka: <b>berneńska</b> gwarantuje minimum <b>50 lat</b>, a polska ustawa daje <b>70</b>. Czytaj, o co pytają.",
+ "<b>Idea ≠ utwór.</b> Chroniona jest forma o indywidualnym charakterze, a nie sam pomysł czy metoda.",
+ "Internet w jednym zdaniu: <b>pobieranie TAK, udostępnianie NIE</b>. P2P = piractwo, bo udostępniasz, pobierając.",
+ "Prawa <b>osobiste</b> są bezterminowe i niezbywalne; <b>majątkowe</b> gasną po <b>70 latach</b> i można je zbyć/odziedziczyć.",
+ "Powstanie ochrony: prawo autorskie — wystarczy <b>ustalenie</b>; własność przemysłowa — trzeba <b>zgłoszenia</b> w UP.",
+ "<b>AI nie może być autorem</b> — twórcą jest człowiek. Za treść wygenerowaną przez AI odpowiada użytkownik.",
+ "Trzy plagiaty: <b>jawny</b> (kopia 1:1), <b>ukryty</b> (zmienione słowa, ten sam sens), <b>funkcjonalny</b> (tłumaczenie bez źródła)."
+];
+
+/* ===== RENDER ===== */
+function el(id){return document.getElementById(id)}
+
+// deco ticks for wheel
+(function(){let s='';for(let i=0;i<60;i++){const a=i*6*Math.PI/180;const r1=180,r2=i%5===0?168:174;
+  s+=`<line x1="${(200+r1*Math.cos(a)).toFixed(1)}" y1="${(200+r1*Math.sin(a)).toFixed(1)}" x2="${(200+r2*Math.cos(a)).toFixed(1)}" y2="${(200+r2*Math.sin(a)).toFixed(1)}" stroke="#d4a857" stroke-width="${i%5===0?1.2:.6}" opacity="${i%5===0?.8:.45}"/>`;}
+  el('deco-ticks').innerHTML=s;})();
+
+// interactive wheel
+const W=el('wheel');const N=WHEEL.length;const cx=200,cy=200,ro=178,ri=104,gap=2.2;
+function pol(r,deg){const a=(deg-90)*Math.PI/180;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]}
+let wsvg='';
+for(let i=0;i<N;i++){
+  const a0=i*(360/N)+gap, a1=(i+1)*(360/N)-gap;
+  const[p1x,p1y]=pol(ro,a0),[p2x,p2y]=pol(ro,a1),[p3x,p3y]=pol(ri,a1),[p4x,p4y]=pol(ri,a0);
+  const path=`M${p1x.toFixed(1)} ${p1y.toFixed(1)} A${ro} ${ro} 0 0 1 ${p2x.toFixed(1)} ${p2y.toFixed(1)} L${p3x.toFixed(1)} ${p3y.toFixed(1)} A${ri} ${ri} 0 0 0 ${p4x.toFixed(1)} ${p4y.toFixed(1)} Z`;
+  const mid=(a0+a1)/2;const[lx,ly]=pol((ro+ri)/2,mid);
+  wsvg+=`<path class="seg" data-i="${i}" d="${path}"></path>`;
+  wsvg+=`<text class="seg-label" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="central">${WHEEL[i].v}</text>`;
+}
+W.innerHTML=wsvg;
+function selectSeg(i){
+  document.querySelectorAll('.seg').forEach(s=>s.classList.toggle('on',+s.dataset.i===i));
+  const w=WHEEL[i];el('wc-val').textContent=w.v;el('wc-unit').textContent=w.u;el('wc-lab').textContent=w.lab;
+  el('readout').innerHTML=w.d;
+}
+W.addEventListener('click',e=>{const s=e.target.closest('.seg');if(s)selectSeg(+s.dataset.i)});
+W.addEventListener('mouseover',e=>{const s=e.target.closest('.seg');if(s)selectSeg(+s.dataset.i)});
+el('wheel-rand').addEventListener('click',()=>selectSeg(Math.floor(Math.random()*N)));
+
+// duration bars
+const maxY=Math.max(...DUR.map(d=>d.y));
+el('durbars').innerHTML=DUR.map(d=>`
+ <div class="durbar ${d.hi?'hi':''} ${d.mark?'mark':''}">
+   <div class="top"><span class="nm">${d.lab}<small>${d.sub}</small></span><span class="yr">${d.y} ${typeof d.y==='number'?'lat':''}</span></div>
+   <div class="track"><b class="fill" data-w="${(d.y/maxY*100).toFixed(0)}"></b></div>
+ </div>`).join('');
+
+// timeline
+el('tline').innerHTML=TL.map(p=>`<div class="pt"><div class="yr">${p.y}</div><div class="ev">${p.t}</div></div>`).join('');
+
+// arkana of the moment
+let arkI=Math.floor(Math.random()*ARK.length);
+function showArk(){el('ark-txt').innerHTML=ARK[arkI]}
+el('ark-next').addEventListener('click',()=>{arkI=(arkI+1)%ARK.length;showArk()});
+showArk();
+
+// module cards
+const MODS=[
+ {go:"codex",num:"01",t:"Kodeks Arkanów",p:"16 rozdziałów teorii — od konwencji po AI."},
+ {go:"tiles",num:"02",t:"Splot Pojęć",p:"Kafelki-węzły z definicjami. Najedź, by rozwinąć."},
+ {go:"cards",num:"03",t:"Karty Pamięci",p:"Fiszki Q&A z trybem „tylko nieznane”."},
+ {go:"quiz",num:"04",t:"Test Arkaniczny",p:"30 pytań z puli 45 + lista do poprawki."},
+ {go:"cases",num:"05",t:"Kazusy",p:"Stan faktyczny + wzorcowa odpowiedź."},
+  {go:"game",num:"06",t:"Cyber-Sąd",p:"Gra symulacyjna. Wciel się w sędziego i rozstrzygaj sprawy."}
+];
+el('mods').innerHTML=MODS.map(m=>`<div class="mod" data-go="${m.go}"><div class="num">// moduł ${m.num}</div><h3>${m.t}</h3><p>${m.p}</p><div class="go">otwórz ▸</div></div>`).join('');
+
+// codex
+const cb=el('codex-body');const toc=el('toc');
+cb.innerHTML=GUIDE.map((g,i)=>`<div class="chap${i===0?' open':''}" id="chap-${i}"><div class="chap-head" onclick="toggleChap(${i})"><span class="chap-no">${g.no}</span><h3>${g.t}</h3><span class="chev">›</span></div><div class="chap-body"${i===0?' style="max-height:7000px"':''}><div class="chap-inner">${g.h}</div></div></div>`).join('');
+toc.innerHTML+=GUIDE.map((g,i)=>`<a class="${i===0?'on':''}" onclick="jumpChap(${i})">${g.no}. ${g.t}</a>`).join('');
+function toggleChap(i){const c=el('chap-'+i);const b=c.querySelector('.chap-body');const open=c.classList.toggle('open');b.style.maxHeight=open?b.scrollHeight+300+'px':'0';document.querySelectorAll('.toc a').forEach((a,j)=>a.classList.toggle('on',j===i&&open));}
+function jumpChap(i){const c=el('chap-'+i);if(!c.classList.contains('open'))toggleChap(i);document.querySelectorAll('.toc a').forEach((a,j)=>a.classList.toggle('on',j===i));c.scrollIntoView({behavior:'smooth',block:'start'});}
+
+// tiles
+const cats=['Wszystko',...[...new Set(TILES.map(t=>t.cat))]];
+el('filters').innerHTML=cats.map((c,i)=>{const n=c==='Wszystko'?TILES.length:TILES.filter(t=>t.cat===c).length;return `<button class="fbtn${i===0?' on':''}" data-cat="${c}">${c} <span class="cnt">${n}</span></button>`}).join('');
+function renderTiles(cat){const list=cat==='Wszystko'?TILES:TILES.filter(t=>t.cat===cat);
+  el('tiles').innerHTML=list.map(t=>`<div class="tile" style="--catc:${CATC[t.cat]||'#35e7d4'}" onclick="this.classList.toggle('pin')"><div class="tg"><span class="dot"></span>${t.cat}</div><div class="term">${t.term}</div><div class="short">${t.short}</div><div class="more">${t.full}</div><div class="hint">▸ rozwiń</div></div>`).join('');}
+renderTiles('Wszystko');
+el('filters').addEventListener('click',e=>{const b=e.target.closest('.fbtn');if(!b)return;document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderTiles(b.dataset.cat);});
+
+// flashcards
+let fcat='Wszystko',fmode=false,known=new Set(),order=[],fi=0;
+const fcats=['Wszystko',...[...new Set(CARDS.map(c=>c.tag))]];
+el('fc-cats').innerHTML=fcats.map((c,i)=>`<button class="fc-chip${i===0?' on':''}" data-fcat="${c}">${c}</button>`).join('');
+function activeCards(){let list=CARDS.map((c,idx)=>({...c,idx}));if(fcat!=='Wszystko')list=list.filter(c=>c.tag===fcat);if(fmode)list=list.filter(c=>!known.has(c.idx));return list;}
+function buildOrder(){order=activeCards().map(c=>c.idx);if(!order.length)order=[];fi=0;}
+function renderCard(){const list=activeCards();const tot=list.length;el('fc-total').textContent=tot;el('fc-known-tot').textContent=CARDS.length;el('fc-known-n').textContent=known.size;el('pg-known').textContent=known.size;
+  el('fc-bar').style.width=(known.size/CARDS.length*100)+'%';
+  el('fcard').classList.remove('flip');
+  if(!order.length){el('fc-q').textContent='Brak kart w tym trybie 🎉';el('fc-a').textContent='Wszystko opanowane albo zmień filtr.';el('fc-now').textContent='0';el('fc-tag').textContent='';return;}
+  if(fi>=order.length)fi=0;const c=CARDS[order[fi]];
+  el('fc-q').textContent=c.q;el('fc-a').textContent=c.a;el('fc-now').textContent=fi+1;el('fc-tag').textContent=c.tag;
+  const kb=el('fc-known');kb.classList.toggle('is',known.has(order[fi]));kb.textContent=known.has(order[fi])?'✦ Umiem ✓':'✦ Umiem';}
+function flipCard(){if(order.length)el('fcard').classList.toggle('flip');}
+function nextCard(){if(order.length){fi=(fi+1)%order.length;renderCard();}}
+function prevCard(){if(order.length){fi=(fi-1+order.length)%order.length;renderCard();}}
+function markKnown(){if(!order.length)return;const id=order[fi];known.has(id)?known.delete(id):known.add(id);if(fmode){buildOrder();}renderCard();}
+function shuffleCards(){for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}fi=0;renderCard();}
+el('fcard').addEventListener('click',flipCard);
+el('fc-cats').addEventListener('click',e=>{const b=e.target.closest('.fc-chip');if(!b)return;document.querySelectorAll('#fc-cats .fc-chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');fcat=b.dataset.fcat;buildOrder();renderCard();});
+el('fc-mode').addEventListener('click',function(){fmode=!fmode;this.classList.toggle('on',fmode);this.textContent=fmode?'◉ tryb: tylko nieznane':'◑ tryb: wszystkie';buildOrder();renderCard();});
+el('fc-reset').addEventListener('click',()=>{known.clear();buildOrder();renderCard();});
+buildOrder();renderCard();
+
+// quiz
+let qset=[],qi=0,qscore=0,qans=null,missed=[],bestScore=null;
+function startQuiz(){qset=[...POOL].sort(()=>Math.random()-.5).slice(0,30);qi=0;qscore=0;missed=[];renderQ();}
+function progSegs(){let s='';for(let i=0;i<qset.length;i++){let cl='seg2';if(i<qi)cl+=missed.some(m=>m.i===i)?' miss':' done';else if(i===qi)cl+=' cur';s+=`<div class="${cl}"></div>`;}return s;}
+function renderQ(){const sh=el('quiz-shell');qans=null;
+  if(qi>=qset.length){renderResult();return;}
+  const q=qset[qi];const keys=['A','B','C','D'];
+  sh.innerHTML=`<div class="qbar"><span>Pytanie <b>${qi+1}</b> / ${qset.length}</span><span>Wynik: <b>${qscore}</b></span></div>
+   <div class="qprog">${progSegs()}</div>
+   <div class="qcard"><div class="qno"><span>// pytanie ${qi+1}</span><span class="cat">${q.cat}</span></div>
+     <div class="qtext">${q.q}</div>
+     <div class="opts" id="opts">${q.o.map((o,i)=>`<div class="opt" data-i="${i}" onclick="answerQ(${i})"><span class="key">${keys[i]}</span><span>${o}</span></div>`).join('')}</div>
+     <div class="explain" id="explain"><b>Wyjaśnienie:</b> ${q.e}</div>
+     <div class="qfoot"><span class="running">Trafione: <b>${qscore}</b> / ${qi}</span><button class="btn primary" id="nextq" style="display:none" onclick="nextQ()">${qi===qset.length-1?'Zobacz wynik':'Następne'} ›</button></div>
+   </div>`;}
+function answerQ(i){if(qans!==null)return;qans=i;const q=qset[qi];
+  document.querySelectorAll('.opt').forEach(o=>{o.classList.add('lock');const oi=+o.dataset.i;if(oi===q.c)o.classList.add('correct');if(oi===i&&i!==q.c)o.classList.add('wrong');});
+  if(i===q.c)qscore++;else missed.push({i:qi,q:q.q,picked:q.o[i],correct:q.o[q.c]});
+  el('explain').classList.add('show');el('nextq').style.display='inline-block';
+  el('quiz-shell').querySelector('.qbar b:last-child').textContent=qscore;
+  el('quiz-shell').querySelector('.running b').textContent=qscore;}
+function nextQ(){qi++;renderQ();}
+function renderResult(){const sh=el('quiz-shell');const pct=Math.round(qscore/qset.length*100);
+  if(bestScore===null||qscore>bestScore){bestScore=qscore;el('pg-best').textContent=qscore+'/'+qset.length;}
+  let v,p;
+  if(pct>=90){v="Mistrz Arkanów";p="Materiał masz w małym palcu. Jutro to formalność.";}
+  else if(pct>=70){v="Adept gotowy do próby";p="Solidnie. Dopnij słabsze węzły i przejrzyj kazusy — zdasz spokojnie.";}
+  else if(pct>=50){v="Splot się zawiązuje";p="Jest baza, ale parę miejsc przecieka. Wróć do kodeksu i powtórz fiszki.";}
+  else{v="Czas na powtórkę";p="Spokojnie — masz jeszcze noc. Kodeks od początku, potem fiszki, i wróć tu.";}
+  const C=2*Math.PI*64;const off=C*(1-qscore/qset.length);
+  let rev='';
+  if(missed.length){rev=`<div class="review"><h4>// do poprawki (${missed.length})</h4>${missed.map(m=>`<div class="rev-item"><div class="q">${m.q}</div><div class="a">✓ <span class="ok">${m.correct}</span> &middot; Twoja: <span class="no">${m.picked}</span></div></div>`).join('')}</div>`;}
+  else{rev=`<div class="review"><h4>// do poprawki (0)</h4><div class="rev-item" style="border-color:var(--line-cy);background:rgba(53,231,212,.05)"><div class="a" style="color:var(--cyan)">Komplet! Żadnego błędu — pięknie. ✦</div></div></div>`;}
+  sh.innerHTML=`<div class="result">
+    <div class="ring"><svg width="150" height="150"><circle cx="75" cy="75" r="64" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="9"/><circle cx="75" cy="75" r="64" fill="none" stroke="url(#rg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35e7d4"/><stop offset="1" stop-color="#f0cd82"/></linearGradient></defs></svg><div class="pct"><b>${pct}%</b><span>${qscore}/${qset.length}</span></div></div>
+    <div class="verdict">${v}</div><p>${p}</p>
+    <button class="btn primary" onclick="startQuiz()">⟲ Powtórz test</button>
+  </div>${rev}`;}
+startQuiz();
+
+// cases
+let casesOpened=new Set();
+el('cases').innerHTML=CASES.map((c,i)=>`<div class="case"><div class="case-top"><span class="badge">${c.badge}</span><h3>${c.title}</h3><div class="scen">${c.scen}</div><div class="hints"><div class="ht">// pytania pomocnicze</div><ul>${c.hints.map(h=>`<li>${h}</li>`).join('')}</ul></div></div><div class="case-foot"><button class="reveal-btn" onclick="toggleAns(${i})" id="rb-${i}">⟡ Odsłoń wzorcową odpowiedź</button><div class="answer" id="ans-${i}"><div class="answer-in"><div class="at">// wzorcowa odpowiedź</div>${c.ans}</div></div></div></div>`).join('');
+function toggleAns(i){const a=el('ans-'+i);const b=el('rb-'+i);const open=a.classList.toggle('open');a.style.maxHeight=open?a.scrollHeight+80+'px':'0';b.textContent=open?'⟡ Ukryj odpowiedź':'⟡ Odsłoń wzorcową odpowiedź';if(open){casesOpened.add(i);el('pg-cases').textContent=casesOpened.size;}}
+
+// navigation
+function go(view){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.dataset.view===view));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.go===view));window.scrollTo({top:0,behavior:'smooth'});}
+document.addEventListener('click',e=>{const el2=e.target.closest('[data-go]');if(el2)go(el2.dataset.go);});
+
+// keyboard for flashcards
+document.addEventListener('keydown',e=>{const onCards=document.querySelector('.view[data-view="cards"]').classList.contains('active');if(!onCards)return;if(e.code==='Space'){e.preventDefault();flipCard();}else if(e.code==='ArrowRight'){nextCard();}else if(e.code==='ArrowLeft'){prevCard();}else if(e.key.toLowerCase()==='u'){markKnown();}});
+
+// countdown
+const target=new Date('2026-06-17T14:00:00');
+function tick(){const now=new Date();let d=Math.floor((target-now)/1000);const set=(id,v)=>el(id).textContent=String(Math.max(0,v)).padStart(2,'0');
+  if(d<=0){['cd','ch','cm','cs'].forEach(id=>el(id).textContent='00');document.querySelector('.timer .lab').textContent='// egzamin się rozpoczął — powodzenia!';return;}
+  set('cd',Math.floor(d/86400));set('ch',Math.floor(d%86400/3600));set('cm',Math.floor(d%3600/60));set('cs',d%60);}
+tick();setInterval(tick,1000);
+
+// animate bars after load
+setTimeout(()=>{document.querySelectorAll('.durbar .fill').forEach(f=>f.style.width=f.dataset.w+'%');},250);
+// init wheel selection
+selectSeg(0);
+
+/* === CYBER SYNTH (Web Audio API) === */
+class CyberSynth {
+  constructor() {
+    this.ctx = null;
+    this.muted = false;
+  }
+  init() {
+    if (!this.ctx) {
+      this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+  }
+  playTone(freq, type, duration, gainStart) {
+    if (this.muted) return;
+    this.init();
+    try {
+      if (this.ctx.state === 'suspended') {
+        this.ctx.resume();
+      }
+      const osc = this.ctx.createOscillator();
+      const gainNode = this.ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+      gainNode.gain.setValueAtTime(gainStart, this.ctx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+      osc.connect(gainNode);
+      gainNode.connect(this.ctx.destination);
+      osc.start();
+      osc.stop(this.ctx.currentTime + duration);
+    } catch(e) {
+      console.warn("AudioContext error:", e);
+    }
+  }
+  playClick() {
+    this.playTone(150, 'sine', 0.08, 0.15);
+  }
+  playHover() {
+    this.playTone(800, 'sine', 0.04, 0.03);
+  }
+  playSuccess() {
+    this.init();
+    if (this.muted) return;
+    try {
+      const now = this.ctx.currentTime;
+      const notes = [261.63, 329.63, 392.00, 523.25]; // C Major arpeggio
+      notes.forEach((freq, idx) => {
+        setTimeout(() => {
+          this.playTone(freq, 'triangle', 0.5, 0.1);
+        }, idx * 80);
+      });
+    } catch(e){}
+  }
+  playFailure() {
+    this.init();
+    if (this.muted) return;
+    try {
+      const osc = this.ctx.createOscillator();
+      const gainNode = this.ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(180, this.ctx.currentTime);
+      osc.frequency.linearRampToValueAtTime(60, this.ctx.currentTime + 0.4);
+      gainNode.gain.setValueAtTime(0.15, this.ctx.currentTime);
+      gainNode.gain.linearRampToValueAtTime(0.001, this.ctx.currentTime + 0.4);
+      osc.connect(gainNode);
+      gainNode.connect(this.ctx.destination);
+      osc.start();
+      osc.stop(this.ctx.currentTime + 0.4);
+    } catch(e){}
+  }
+  playRune() {
+    this.init();
+    if (this.muted) return;
+    const notes = [440, 554.37, 659.25, 880]; // A major
+    notes.forEach((freq, idx) => {
+      setTimeout(() => {
+        this.playTone(freq, 'sine', 0.4, 0.08);
+      }, idx * 60);
+    });
+  }
+  playGameStart() {
+    this.init();
+    if (this.muted) return;
+    const notes = [220, 277.18, 329.63, 440, 554.37, 659.25, 880];
+    notes.forEach((freq, idx) => {
+      setTimeout(() => {
+        this.playTone(freq, 'triangle', 0.6, 0.08);
+      }, idx * 50);
+    });
+  }
+}
+
+const synth = new CyberSynth();
+
+function toggleMute() {
+  synth.muted = !synth.muted;
+  const btn = document.getElementById("btn-sound");
+  btn.textContent = synth.muted ? "🔇 Wyciszony" : "🔊 Synt";
+  btn.classList.toggle("active-mute", synth.muted);
+  addLog("SYSTEM", synth.muted ? "Syntezator audio wyłączony." : "Syntezator audio włączony.");
+}
+
+/* === AMBIENT PLAYER === */
+const ambientPlayer = document.getElementById("ambient-player");
+let ambientPlaying = true; // Ambient is ON by default
+
+function startAmbient() {
+  if (!ambientPlayer) return;
+  synth.init(); // Unlock AudioContext if needed
+  const vol = document.getElementById("ambient-vol").value;
+  ambientPlayer.volume = vol;
+  
+  const playPromise = ambientPlayer.play();
+  if (playPromise !== undefined) {
+    playPromise.then(() => {
+      ambientPlaying = true;
+      document.getElementById("btn-ambient").textContent = "🎵 Ambient: ON";
+      document.getElementById("btn-ambient").style.background = "rgba(53,231,212,.15)";
+      document.getElementById("btn-ambient").style.color = "var(--cyan)";
+      addLog("AUDIO", "Uruchomiono muzykę ambientową (Tome of the Clockwork Vault).");
+    }).catch(error => {
+      console.log("Autoplay blocked, waiting for user interaction:", error);
+    });
+  }
+}
+
+function toggleAmbient() {
+  if (!ambientPlayer) return;
+  synth.init();
+  if (ambientPlaying) {
+    ambientPlayer.pause();
+    ambientPlaying = false;
+    document.getElementById("btn-ambient").textContent = "🎵 Ambient: OFF";
+    document.getElementById("btn-ambient").style.background = "rgba(212,168,87,.08)";
+    document.getElementById("btn-ambient").style.color = "var(--gold)";
+    addLog("AUDIO", "Wstrzymano muzykę ambientową.");
+  } else {
+    ambientPlaying = true;
+    startAmbient();
+  }
+  synth.playClick();
+}
+
+function setAmbientVolume(val) {
+  if (!ambientPlayer) return;
+  ambientPlayer.volume = val;
+  document.getElementById("ambient-vol-val").textContent = Math.round(val * 100) + "%";
+  addLog("AUDIO", `Zmieniono głośność ambientu na ${Math.round(val * 100)}%`, false);
+}
+
+/* === IMAGE ZOOM LIGHTBOX === */
+function openLightbox(src, alt) {
+  const modal = document.getElementById("image-lightbox");
+  const img = document.getElementById("lightbox-img");
+  const caption = document.getElementById("lightbox-caption");
+  if (!modal || !img) return;
+  img.src = src;
+  if (caption) caption.textContent = alt || "Podgląd grafiki";
+  modal.classList.add("open");
+  synth.playTone(300, 'sine', 0.08, 0.08);
+  addLog("GRAFIKA", `Powiększono grafikę: ${alt || 'Bez opisu'}`);
+}
+
+function closeLightbox() {
+  const modal = document.getElementById("image-lightbox");
+  if (modal) modal.classList.remove("open");
+  synth.playClick();
+}
+
+// Auto-bind click events to all images
+document.addEventListener('click', (e) => {
+  if (e.target.tagName === 'IMG' && e.target.id !== 'lightbox-img') {
+    openLightbox(e.target.src, e.target.alt);
+  }
+});
+
+/* === THEME CUSTOMIZER === */
+const themes = ["abyss", "matrix", "solar", "void"];
+let currentThemeIdx = 0;
+
+function cycleTheme() {
+  document.body.classList.remove("theme-matrix", "theme-solar", "theme-void");
+  currentThemeIdx = (currentThemeIdx + 1) % themes.length;
+  const newTheme = themes[currentThemeIdx];
+  if (newTheme !== "abyss") {
+    document.body.classList.add("theme-" + newTheme);
+  }
+  synth.playClick();
+  addLog("MOTYW", "Wczytano schemat kolorów: " + newTheme.toUpperCase());
+}
+
+function toggleCRT() {
+  const active = document.body.classList.toggle("crt-active");
+  synth.playClick();
+  addLog("VISUAL", active ? "Aktywowano symulator monitora CRT." : "Dezaktywowano symulator monitora CRT.");
+}
+
+function toggleHelp() {
+  document.getElementById("kbd-hud").classList.toggle("open");
+  synth.playClick();
+}
+
+/* === DIAGNOSTIC LOGS === */
+const logsList = [];
+function addLog(system, msg, isError = false) {
+  const now = new Date();
+  const timeStr = now.toTimeString().split(' ')[0];
+  const body = document.getElementById("term-body");
+  if (!body) return;
+
+  const logDiv = document.createElement("div");
+  logDiv.className = "term-log" + (isError ? " error" : "");
+  logDiv.innerHTML = `<span class="time">[${timeStr}]</span><span class="sys">[${system}]</span>${msg}`;
+  body.appendChild(logDiv);
+  body.scrollTop = body.scrollHeight;
+
+  // Sound tick for new log
+  if (system !== "HOVER") {
+    synth.playTone(600, 'sine', 0.015, 0.01);
+  }
+}
+
+function toggleTerminal() {
+  document.getElementById("terminal-panel").classList.toggle("open");
+  synth.playClick();
+}
+
+// Intercept clicks to add diagnostic logging
+document.addEventListener('click', (e) => {
+  const tab = e.target.closest('.tab');
+  if (tab) {
+    addLog("NAWIGACJA", `Przełączono moduł: ${tab.textContent.trim()}`);
+    synth.playClick();
+  }
+});
+
+/* === CANVAS PARTICLES === */
+function initParticles() {
+  const canvas = document.getElementById('bg-particles');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  let w = canvas.width = window.innerWidth;
+  let h = canvas.height = window.innerHeight;
+
+  window.addEventListener('resize', () => {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  });
+
+  const particles = [];
+  const count = 40;
+  for (let i = 0; i < count; i++) {
+    particles.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      size: Math.random() * 2 + 0.5,
+      speedY: -(Math.random() * 0.3 + 0.1),
+      alpha: Math.random() * 0.4 + 0.1
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    
+    // Draw flowing points
+    let color = getComputedStyle(document.body).getPropertyValue('--cyan').trim() || '#35e7d4';
+    ctx.fillStyle = color;
+    particles.forEach(p => {
+      ctx.globalAlpha = p.alpha;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+
+      p.y += p.speedY;
+      if (p.y < 0) {
+        p.y = h;
+        p.x = Math.random() * w;
+      }
+    });
+    ctx.globalAlpha = 1.0;
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+/* === MANA PROGRESS TRACKER === */
+let totalMana = 0;
+function recalculateMana() {
+  const fcCount = known.size;
+  const fcMax = CARDS.length;
+  const fcWeight = fcMax > 0 ? (fcCount / fcMax) * 30 : 0;
+  
+  const quizMaxScore = bestScore !== null ? bestScore : 0;
+  const quizWeight = (quizMaxScore / 30) * 40;
+  
+  const casesCount = casesOpened.size;
+  const casesWeight = (casesCount / 6) * 15;
+  
+  const gameWeight = gameWon ? 15 : 0;
+  
+  totalMana = Math.round(fcWeight + quizWeight + casesWeight + gameWeight);
+  
+  const fill = document.getElementById("mana-fill-bar");
+  const percentText = document.getElementById("mana-percent");
+  if (fill) fill.style.width = totalMana + "%";
+  if (percentText) percentText.textContent = totalMana + "%";
+}
+
+const originalMarkKnown = markKnown;
+markKnown = function() {
+  originalMarkKnown();
+  recalculateMana();
+  addLog("POSTĘP", `Zmiana stanu fiszki. Opanowane: ${known.size}/${CARDS.length}`);
+};
+
+const originalToggleAns = toggleAns;
+toggleAns = function(i) {
+  originalToggleAns(i);
+  recalculateMana();
+  addLog("KAZUSY", `Odsłonięto kazus: ${CASES[i].title}`);
+};
+
+const originalRenderResult = renderResult;
+renderResult = function() {
+  originalRenderResult();
+  recalculateMana();
+  addLog("TEST", `Ukończono test. Wynik: ${qscore}/30 (${Math.round(qscore/30*100)}%)`);
+};
+
+/* === CYBER-SĄD GAME LOGIC === */
+let gameWon = false;
+const GAME_SCENARIOS = [
+  {
+    id: 0,
+    witness: "ALICE-9000",
+    role: "Programistka / Cyber-Optymistka",
+    avatar: `<svg class="character-avatar-svg" viewBox="0 0 100 100">
+      <defs>
+        <filter id="glow2" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <circle cx="50" cy="50" r="45" fill="none" stroke="var(--cyan)" stroke-width="0.5" stroke-dasharray="2 4" opacity="0.5"/>
+      <path d="M30 40 L30 65 L40 80 L60 80 L70 65 L70 40 Z" fill="none" stroke="var(--cyan)" stroke-width="1.5" filter="url(#glow2)"/>
+      <line x1="38" y1="50" x2="46" y2="50" stroke="var(--cyan)" stroke-width="3"/>
+      <line x1="54" y1="50" x2="62" y2="50" stroke="var(--cyan)" stroke-width="3"/>
+      <circle cx="42" cy="50" r="1" fill="#fff"/>
+      <circle cx="58" cy="50" r="1" fill="#fff"/>
+      <rect x="47" y="30" width="6" height="8" fill="none" stroke="var(--magenta)" stroke-width="1"/>
+      <circle cx="50" cy="34" r="1.5" fill="var(--magenta)"/>
+      <path d="M42 68 L46 68 M54 68 L58 68 M46 68 Q50 72 54 68" fill="none" stroke="var(--cyan)" stroke-width="1.5"/>
+    </svg>`,
+    dialog: "Zaprojektowałam rewolucyjną bibliotekę baz danych. Spędziłam 20 godzin na pisaniu zapytań (prompts) dla modeli AI, dopóki kod nie był idealny. Konkurencja skopiowała moją bibliotekę i sprzedaje ją! To bezczelny plagiat mojego utworu. Żądam zablokowania ich strony i odszkodowania!",
+    clues: [
+      { name: "Prompty Alice", content: "<strong>Dziennik zapytań Alice:</strong><br>'Claude, napisz mi zoptymalizowaną bibliotekę w JS obsługującą indeksowanie w pamięci...' <br>'A teraz dodaj obsługę transakcji...' <br>'Przepisz moduł zapisu na dysk...' <br><em>Wniosek: Wszystkie linijki kodu zostały wygenerowane bezpośrednio przez model AI w odpowiedzi na ogólne instrukcje.</em>" },
+      { name: "Licencja Kodu", content: "Alice nie dodała żadnego nagłówka licencyjnego ani praw autorskich do plików. Kod został po prostu opublikowany na GitHubie w publicznym repozytorium." }
+    ],
+    options: {
+      verdict: "A", 
+      doctrine: "C", 
+      basis: "1" 
+    },
+    successMsg: "Znakomicie! Zgodnie z polskim prawem autorskim twórcą może być wyłącznie osoba fizyczna (człowiek). Sam proces 'promptowania' (czyli podawania wskazówek dla AI) nie nadaje kodowi piętna indywidualnej twórczości człowieka. Wygenerowany przez maszyny kod nie stanowi 'utworu' w myśl prawa autorskiego, zatem nie podlega ochronie i każdy może go kopiować.",
+    failMsg: "Niestety! Pamiętaj, że prawo autorskie chroni wyłącznie wytwory ludzkiego umysłu mające indywidualny charakter. Maszyny nie są ludźmi, a instrukcje Alice nie stanowią twórczości w samym kodzie."
+  },
+  {
+    id: 1,
+    witness: "DJ NEON-V",
+    role: "Holograficzny Wokalista",
+    avatar: `<svg class="character-avatar-svg" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="45" fill="none" stroke="var(--magenta)" stroke-width="0.5" stroke-dasharray="2 4" opacity="0.5"/>
+      <path d="M32 35 Q50 25 68 35 L68 60 Q68 75 50 82 Q32 75 32 60 Z" fill="none" stroke="var(--magenta)" stroke-width="1.5"/>
+      <path d="M30 45 L70 45 L66 58 Q50 62 34 58 Z" fill="var(--abyss)" stroke="var(--cyan)" stroke-width="1.5"/>
+      <line x1="34" y1="52" x2="66" y2="52" stroke="var(--cyan)" stroke-width="1" stroke-dasharray="3 3"/>
+      <path d="M26 35 Q50 15 74 35" fill="none" stroke="var(--gold-bright)" stroke-width="2.5"/>
+      <rect x="22" y="35" width="8" height="20" rx="3" fill="var(--gold)"/>
+      <rect x="70" y="35" width="8" height="20" rx="3" fill="var(--gold)"/>
+      <line x1="45" y1="70" x2="55" y2="70" stroke="var(--magenta)" stroke-width="2"/>
+    </svg>`,
+    dialog: "Zagrałem koncert w klubie Cyber-Glow. Bilety kosztowały 50 kredytów. Zaśpiewałem cover słynnej piosenki 'Splot Arkanów', bo to świetny utwór. Wydawca oryginału przysłał mi wezwanie do zapłaty kary! Przecież to był mój własny głos i moje wykonanie, a piosenka jest powszechnie znana. To dozwolony użytek!",
+    clues: [
+      { name: "Raport Sprzedaży", content: "<strong>Logi finansowe klubu:</strong><br>Sprzedano 250 biletów po 50 kredytów. Suma przychodów: 12500 kredytów.<br>Koncert miał charakter w 100% komercyjny." },
+      { name: "Setlista koncertowa", content: "Utwór 'Splot Arkanów' został wykonany w całości jako główny punkt koncertu, bez żadnych modyfikacji w linii melodycznej, które stanowiłyby samodzielne opracowanie." }
+    ],
+    options: {
+      verdict: "B", 
+      doctrine: "E", 
+      basis: "5" 
+    },
+    successMsg: "Prawidłowo! Dozwolony użytek osobisty pozwala na nieodpłatne korzystanie z utworów wyłącznie w celach prywatnych lub niekomercyjnych. Wykonywanie utworów na płatnych koncertach (cel komercyjny) zawsze wymaga zgody właściciela praw autorskich oraz zapłaty tantiem.",
+    failMsg: "Błąd. Wykonanie coveru na płatnym koncercie nie jest dozwolonym użytkiem osobistym, ponieważ przynosi zysk finansowy i wkracza w komercyjną eksploatację utworu."
+  },
+  {
+    id: 2,
+    witness: "DR. BIO-HACK",
+    role: "Przedstawiciel Bio-Hack Corp",
+    avatar: `<svg class="character-avatar-svg" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="45" fill="none" stroke="var(--gold)" stroke-width="0.5" stroke-dasharray="2 4" opacity="0.5"/>
+      <path d="M30 35 L70 35 L66 65 Q66 76 50 80 Q34 76 34 65 Z" fill="none" stroke="var(--gold)" stroke-width="1.5"/>
+      <circle cx="60" cy="50" r="10" fill="none" stroke="var(--cyan)" stroke-width="2"/>
+      <line x1="70" y1="50" x2="78" y2="46" stroke="var(--cyan)" stroke-width="1"/>
+      <path d="M36 50 Q42 46 48 50" fill="none" stroke="var(--gold)" stroke-width="2"/>
+      <path d="M40 66 Q50 56 60 66 M50 66 L50 78" stroke="var(--gold)" stroke-width="1"/>
+      <path d="M34 26 L38 22 L44 22 M38 22 L38 18" fill="none" stroke="var(--magenta)" stroke-width="1"/>
+    </svg>`,
+    dialog: "Odkryliśmy patent na syntetyczną cząsteczkę stymulującą neurony, zarejestrowany przez konkurencyjną korporację 19 lat temu. Zaczęliśmy produkować ten lek, ponieważ patent trwa zbyt długo, a ludzie potrzebują leczenia! Zostaliśmy pozwani. Twierdzimy, że patent już wygasł moralnie i społecznie.",
+    clues: [
+      { name: "Certyfikat Patentowy", content: "<strong>Rejestr Urzędu Patentowego:</strong><br>Nazwa: Syntetyczna neuro-cząsteczka B-84.<br>Data zgłoszenia patentowego: 14 kwietnia 2007 r.<br>Status: Aktywny." },
+      { name: "Wykaz Produkcji", content: "Bio-Hack Corp wyprodukowało i sprzedało 50 000 dawek leku przed upływem pełnych 20 lat od zgłoszenia." }
+    ],
+    options: {
+      verdict: "B", 
+      doctrine: "B", 
+      basis: "3" 
+    },
+    successMsg: "Doskonale! Zgodnie z Prawem własności przemysłowej patent na wynalazek trwa dokładnie 20 lat od daty zgłoszenia w Urzędzie Patentowym. Bio-Hack Corp złamało prawo, rozpoczynając produkcję leku przed upływem tego okresu, bez względu na argumenty o 'moralnym wygaśnięciu'.",
+    failMsg: "Błędna decyzja. Patent na wynalazek chroni rozwiązanie przez pełne 20 lat. 19 lat to wciąż za wcześnie na swobodne korzystanie."
+  },
+  {
+    id: 3,
+    witness: "KRAMARZ JAX",
+    role: "Uliczny Kupiec Gadżetów",
+    avatar: `<svg class="character-avatar-svg" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="45" fill="none" stroke="var(--cyan)" stroke-width="0.5" stroke-dasharray="2 4" opacity="0.5"/>
+      <path d="M22 80 C22 40 30 20 50 20 C70 20 78 40 78 80" fill="none" stroke="var(--magenta)" stroke-width="2"/>
+      <path d="M26 80 C26 46 32 30 50 30 C68 30 74 46 74 80 Z" fill="var(--void)" opacity="0.8"/>
+      <circle cx="40" cy="52" r="3" fill="var(--gold)"/>
+      <circle cx="60" cy="52" r="3" fill="var(--gold)"/>
+      <path d="M40 64 L60 64 L56 76 L44 76 Z" fill="var(--abyss)" stroke="var(--line)" stroke-width="1"/>
+    </svg>`,
+    dialog: "Sprzedaję urocze figurki psa Reksia wykonane na drukarce 3D. Studio Filmów Rysunkowych ma prawa do streamingu bajki, a ja kupiłem od nich licencję na wyświetlanie bajki w moim sklepie. Spadkobiercy twórcy Reksia (wdowa po autorze) oskarżają mnie o piractwo. Przecież mam licencję od studia filmowego!",
+    clues: [
+      { name: "Umowa z 1977 r.", content: "<strong>Kontrakt Lechosław Marszałek <-> Studio Filmowe:</strong><br>Twórca przekazuje na rzecz studia prawa majątkowe do 'eksploatacji na polu produkcji i dystrybucji filmowej'. Brak jakiejkolwiek wzmianki o gadżetach, zabawkach i merchandisingu." },
+      { name: "Precedens z 2025 r.", content: "<strong>Wyrok Sądu Apelacyjnego z 2025 r.:</strong><br>Prawa majątkowe na polach eksploatacji pozafilmowej (figurki, zabawki) przysługują spadkobiercom autora (wdowie), ponieważ umowa ze studiem dotyczyła wyłącznie sfery filmowej." }
+    ],
+    options: {
+      verdict: "B", 
+      doctrine: "A", 
+      basis: "4" 
+    },
+    successMsg: "Znakomicie! Wykazałeś się świetną znajomością najnowszego orzecznictwa. Umowa przenosząca autorskie prawa majątkowe musi wyraźnie wymieniać pola eksploatacji. Ponieważ umowa z 1977 r. dotyczyła tylko sfery filmowej, prawa do merchandisingu (gadżetów, zabawek) pozostały przy autorze, a po jego śmierci przeszły na wdowę. Kupiec Jax naruszył jej prawa.",
+    failMsg: "Niestety błąd. Posiadanie licencji na wyświetlanie filmu nie uprawnia do produkcji i sprzedaży zabawek. To zupełnie inne pole eksploatacji."
+  },
+  {
+    id: 4,
+    witness: "TŁUMACZ VARIS",
+    role: "Lokalny Tłumacz / Archiwista",
+    avatar: `<svg class="character-avatar-svg" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="45" fill="none" stroke="var(--gold-bright)" stroke-width="0.5" stroke-dasharray="2 4" opacity="0.5"/>
+      <path d="M34 32 Q50 26 66 32 L64 64 Q64 78 50 82 Q36 78 36 64 Z" fill="none" stroke="var(--gold-bright)" stroke-width="1.5"/>
+      <rect x="34" y="44" width="12" height="8" rx="2" fill="none" stroke="var(--cyan)" stroke-width="1.5"/>
+      <rect x="54" y="44" width="12" height="8" rx="2" fill="none" stroke="var(--cyan)" stroke-width="1.5"/>
+      <line x1="46" y1="48" x2="54" y2="48" stroke="var(--cyan)" stroke-width="1.5"/>
+      <path d="M44 68 Q50 64 56 68" fill="none" stroke="var(--gold-bright)" stroke-width="1"/>
+    </svg>`,
+    dialog: "Znalazłem świetną amerykańską powieść. Samodzielnie przetłumaczyłem ją na język polski, zmieniłem kilka nazw własnych i wydałem jako własną książkę pt. 'Władca Run'. Oryginalny pisarz z USA oskarża mnie o plagiat. Przecież to ja spędziłem pół roku nad tłumaczeniem, napisałem polskie zdania, więc jestem autorem polskiej wersji!",
+    clues: [
+      { name: "Analiza Tekstu", content: "<strong>Porównanie JSA:</strong><br>Struktura fabuły, dialogi i opisy w książce Varisa są w 98% zgodne z angielskim oryginałem, stanowiąc dosłowne tłumaczenie zdań." },
+      { name: "Prawa do tłumaczeń", content: "Zgodnie z art. 2 PrAut, tłumaczenie jest utworem zależnym. Rozporządzanie i korzystanie z opracowania wymaga zezwolenia twórcy utworu pierwotnego, chyba że autorskie prawa majątkowe do utworu pierwotnego wygasły." }
+    ],
+    options: {
+      verdict: "B", 
+      doctrine: "D", 
+      basis: "2" 
+    },
+    successMsg: "Wspaniale! Ukończyłeś ostatnią sprawę. Tłumaczenie cudzego dzieła (opracowanie/utwór zależny) jest legalne, ale jego publikacja i komercyjna eksploatacja wymaga bezwzględnej zgody autora oryginału. Ponadto wydanie cudzej powieści jako własnej książki bez podania autora pierwotnego to plagiat ukryty/funkcjonalny (naruszenie art. 115 PrAut).",
+    failMsg: "Błąd. Choć tłumaczenie wymaga wkładu pracy, Varis nie stał się autorem oryginalnej historii. Wydał cudze dzieło pod swoim nazwiskiem i bez zgody — to poważne naruszenie."
+  }
+];
+
+class GameEngine {
+  constructor() {
+    this.stage = 0; 
+    this.currentCaseIdx = 0;
+    this.integrity = 100;
+    this.cluesRead = new Set();
+    this.attempts = 0;
+  }
+  
+  start() {
+    this.stage = 1;
+    this.currentCaseIdx = 0;
+    this.integrity = 100;
+    this.cluesRead.clear();
+    this.attempts = 0;
+    synth.playGameStart();
+    addLog("GRA", "Uruchomiono symulację Cyber-Sądu. Rola: Asesor Splotu.");
+    this.render();
+  }
+  
+  showClue(idx) {
+    this.cluesRead.add(idx);
+    const c = GAME_SCENARIOS[this.currentCaseIdx].clues[idx];
+    const modal = document.getElementById("clue-modal");
+    document.getElementById("clue-title").textContent = c.name;
+    document.getElementById("clue-body").innerHTML = c.content;
+    modal.classList.add("open");
+    
+    const btn = document.getElementById(`clue-btn-${idx}`);
+    if (btn) btn.classList.add("read");
+    
+    synth.playTone(400, 'sine', 0.1, 0.05);
+    addLog("DOWÓD", `Analiza dowodu: ${c.name}`);
+    this.renderIntegrity();
+  }
+  
+  closeClue() {
+    document.getElementById("clue-modal").classList.remove("open");
+    synth.playClick();
+  }
+  
+  submitVerdict() {
+    const verdict = document.getElementById("sel-verdict").value;
+    const doctrine = document.getElementById("sel-doctrine").value;
+    const basis = document.getElementById("sel-basis").value;
+    
+    if (!verdict || !doctrine || !basis) {
+      alert("Musisz wypełnić wszystkie pola werdyktu!");
+      return;
+    }
+    
+    const sc = GAME_SCENARIOS[this.currentCaseIdx];
+    const correct = sc.options;
+    
+    this.attempts++;
+    
+    if (verdict === correct.verdict && doctrine === correct.doctrine && basis === correct.basis) {
+      synth.playSuccess();
+      addLog("WERDYKT", `Sprawa ${this.currentCaseIdx + 1} - WYROK PRAWIDŁOWY. Spójność zabezpieczona.`, false);
+      
+      const container = document.getElementById("game-container");
+      const mainCol = container.querySelector(".game-main");
+      mainCol.innerHTML = `
+        <div class="qcard" style="border-color: var(--line-cy); background: rgba(53,231,212,.06)">
+          <div class="qno">// werdykt zatwierdzony</div>
+          <div class="qtext" style="color: var(--cyan)">SUKCES - WYROK PRAWIDŁOWY</div>
+          <p style="font-size:14.5px; line-height: 1.6; margin-bottom: 20px;">${sc.successMsg}</p>
+          <button class="btn primary" onclick="game.nextCase()">Następna sprawa ›</button>
+        </div>
+      `;
+    } else {
+      synth.playFailure();
+      this.integrity -= 25;
+      if (this.integrity < 0) this.integrity = 0;
+      
+      addLog("WERDYKT", `Sprawa ${this.currentCaseIdx + 1} - BŁĘDNY WYROK! Naruszono spójność splotu. Spójność: ${this.integrity}%`, true);
+      this.renderIntegrity();
+      
+      if (this.integrity <= 0) {
+        this.gameOver();
+      } else {
+        alert(`BŁĘDNY WERDYKT!\n\n${sc.failMsg}\n\nSpójność splotu spadła o 25%. Spróbuj ponownie sformułować werdykt!`);
+      }
+    }
+  }
+  
+  nextCase() {
+    this.currentCaseIdx++;
+    this.cluesRead.clear();
+    if (this.currentCaseIdx >= GAME_SCENARIOS.length) {
+      this.victory();
+    } else {
+      synth.playClick();
+      this.render();
+    }
+  }
+  
+  gameOver() {
+    this.stage = 2;
+    synth.playFailure();
+    addLog("GRA", "KRYTYCZNY KOLAPS. Spójność splotu spadła do 0%. Anarchia prawna.", true);
+    const container = document.getElementById("game-container");
+    container.innerHTML = `
+      <div class="game-start-screen" style="border: 2px solid var(--magenta); background: rgba(255,61,154,.03)">
+        <div class="game-title" style="color: var(--magenta); text-shadow: 0 0 16px var(--magenta-dim)">ANOMALIA SPLOTU</div>
+        <div class="game-subtitle" style="color: var(--magenta)">spójność: 0%</div>
+        <p class="game-intro-text">Wydano zbyt wiele błędnych wyroków. Prawo autorskie uległo zapętleniu, a struktura Splotu zapadła się. Twoja sesja asesorska została przerwana.</p>
+        <button class="btn primary" style="background: var(--magenta); color:#fff; box-shadow: 0 0 16px var(--magenta)" onclick="game.start()">Inicjalizuj ponownie</button>
+      </div>
+    `;
+  }
+  
+  victory() {
+    this.stage = 3;
+    gameWon = true;
+    recalculateMana();
+    synth.playSuccess();
+    
+    let rank = "Młodszy Asesor";
+    let desc = "Dobry wynik. Zabezpieczyłeś Splot, choć drobne pęknięcia wymagały korekty.";
+    if (this.integrity === 100 && this.attempts === 5) {
+      rank = "Wielki Kanclerz Własności Intelektualnej ✦";
+      desc = "Mistrzostwo! Wydałeś 5 bezbłędnych wyroków za pierwszym razem. Twoja wiedza o prawie autorskim i własności przemysłowej jest absolutna.";
+    } else if (this.integrity >= 75) {
+      rank = "Strażnik Splotu";
+      desc = "Świetna robota! Splot jest całkowicie stabilny i bezpieczny pod Twoją jurysdykcją.";
+    } else if (this.integrity <= 25) {
+      rank = "Praktykant Kancelarii";
+      desc = "Udało się uratować Splot w ostatniej chwili. Wskazana jest ponowna lektura Kodeksu!";
+    }
+    
+    addLog("GRA", `SYMULACJA ZAKOŃCZONA SUKCESEM. Ranga: ${rank}.`);
+    
+    const container = document.getElementById("game-container");
+    container.innerHTML = `
+      <div class="game-start-screen" style="border: 2px solid var(--cyan); background: rgba(53,231,212,.03)">
+        <div class="game-title" style="color: var(--cyan); text-shadow: 0 0 20px var(--cyan-dim)">SPLOT ZABEZPIECZONY</div>
+        <div class="game-subtitle" style="color: var(--gold-bright)">Ranga: ${rank}</div>
+        <p class="game-intro-text">${desc}<br><br>Uzyskałeś status autoryzowanego Strażnika Splotu. Twój postęp many wzrósł o 15%.</p>
+        <div style="display:flex; gap: 14px;">
+          <button class="btn primary" onclick="game.start()">⟲ Zagraj ponownie</button>
+          <button class="btn ghost" onclick="go('home')">Powrót do pulpitu</button>
+        </div>
+      </div>
+    `;
+  }
+  
+  renderIntegrity() {
+    const fill = document.getElementById("game-integ-fill");
+    const num = document.getElementById("game-integ-num");
+    if (fill) fill.style.width = this.integrity + "%";
+    if (num) num.textContent = this.integrity + "%";
+  }
+  
+  render() {
+    const sc = GAME_SCENARIOS[this.currentCaseIdx];
+    const container = document.getElementById("game-container");
+    
+    container.innerHTML = `
+      <div class="game-grid">
+        <div class="game-sidebar">
+          <div class="game-integrity-wrap">
+            <div class="game-integrity-label">
+              <span>Spójność Splotu</span>
+              <b id="game-integ-num">${this.integrity}%</b>
+            </div>
+            <div class="game-integrity-bar">
+              <div class="game-integrity-fill" id="game-integ-fill" style="width: ${this.integrity}%"></div>
+            </div>
+          </div>
+          
+          <div class="character-avatar-wrap">
+            ${sc.avatar}
+          </div>
+          
+          <div class="witness-info">
+            <div class="witness-name">${sc.witness}</div>
+            <div class="witness-role">${sc.role}</div>
+          </div>
+          
+          <div class="dialog-box" id="game-dialog-text">
+            ${sc.dialog}
+          </div>
+        </div>
+        
+        <div class="game-main">
+          <div>
+            <div class="qno" style="margin-bottom:6px">// Sprawa ${this.currentCaseIdx + 1} z 5</div>
+            <h3 class="pt2" style="margin-bottom:14px; font-family:var(--font-display); color:var(--gold-bright);">Rozstrzygnij sprawę: ${sc.witness}</h3>
+            
+            <div class="clues-section">
+              <div class="clues-title">Dostępne dowody w bazie danych:</div>
+              <div class="clues-grid">
+                ${sc.clues.map((c, idx) => `
+                  <button class="clue-btn" id="clue-btn-${idx}" onclick="game.showClue(${idx})">🔍 Analizuj: ${c.name}</button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+          
+          <div class="decision-section">
+            <div class="decision-section-inner" style="display:flex; flex-direction:column; gap:6px;">
+              <div class="decision-step-title">1. Wybierz werdykt</div>
+              <select class="decision-select" id="sel-verdict">
+                <option value="">-- Wybierz werdykt --</option>
+                <option value="A">Działanie legalne / brak naruszenia</option>
+                <option value="B">Naruszenie praw majątkowych/osobistych</option>
+                <option value="C">Wymagane zawarcie płatnej licencji wyłącznej</option>
+              </select>
+              
+              <div class="decision-step-title">2. Kwalifikacja prawna</div>
+              <select class="decision-select" id="sel-doctrine">
+                <option value="">-- Wybierz kwalifikację --</option>
+                <option value="A">Brak praw do pól pozafilmowych (kolizja praw)</option>
+                <option value="B">Naruszenie ochrony patentowej</option>
+                <option value="C">Brak autorstwa maszynowego (wytwór AI)</option>
+                <option value="D">Plagiat funkcjonalny / brak zgody na utwór zależny</option>
+                <option value="E">Bezprawne rozpowszechnienie komercyjne</option>
+              </select>
+              
+              <div class="decision-step-title">3. Podstawa prawna</div>
+              <select class="decision-select" id="sel-basis">
+                <option value="">-- Wybierz paragraf/zasadę --</option>
+                <option value="1">Art. 1 PrAut (twórcą wyłącznie człowiek)</option>
+                <option value="2">Art. 115 PrAut (plagiat) i Art. 2 (utwór zależny)</option>
+                <option value="3">Ustawa o własności przemysłowej (20 lat patentu)</option>
+                <option value="4">Precedens psa Reksia z 2025 r. (pola eksploatacji)</option>
+                <option value="5">Art. 35 PrAut (cel komercyjny wykracza poza dozwolony użytek)</option>
+              </select>
+              
+              <button class="btn primary" style="width:100%" onclick="game.submitVerdict()">Zatwierdź werdykt sędziowski ⚖</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="clue-viewer-modal" id="clue-modal">
+        <div class="clue-viewer-header">
+          <div class="clue-viewer-title" id="clue-title">Dowód</div>
+          <button class="clue-viewer-close" onclick="game.closeClue()">Zamknij [X]</button>
+        </div>
+        <div class="clue-viewer-body" id="clue-body">
+          Dowód...
+        </div>
+      </div>
+    `;
+    this.renderIntegrity();
+  }
+  
+  renderStartScreen() {
+    const container = document.getElementById("game-container");
+    container.innerHTML = `
+      <div class="game-start-screen">
+        <img src="cyber_justice_scale.png" alt="Waga Sprawiedliwości" style="width:180px; height:180px; object-fit:contain; border-radius:8px; border:1px solid var(--line); margin-bottom:16px; box-shadow:0 0 20px rgba(53,231,212,0.25);">
+        <div class="game-title">Cyber-Sąd Arkanów</div>
+        <div class="game-subtitle">symulator asesora splotu</div>
+        <p class="game-intro-text">
+          Struktura Splotu jest destabilizowana przez anomalie prawne. Jako Asesor musisz zbadać dowody w bazie i wydać prawidłowe wyroki w 5 sprawach.
+          <br><br>
+          Błędne werdykty obciążają Splot. Spadek spójności do 0% oznacza kolaps.
+        </p>
+        <button class="btn primary" onclick="game.start()">Zainicjuj sesję sędziowską ⚖</button>
+      </div>
+    `;
+  }
+}
+
+const game = new GameEngine();
+
+const originalGo = go;
+go = function(view) {
+  originalGo(view);
+  if (view === 'game') {
+    if (game.stage === 0) {
+      game.renderStartScreen();
+    }
+  }
+};
+
+/* === KEYBOARD SHORTCUTS & NAVIGATION === */
+document.addEventListener('keydown', (e) => {
+  const navTabs = ['home', 'codex', 'tiles', 'cards', 'quiz', 'cases', 'game'];
+  if (e.key >= '1' && e.key <= '7') {
+    const idx = parseInt(e.key) - 1;
+    if (idx < navTabs.length) {
+      e.preventDefault();
+      go(navTabs[idx]);
+    }
+  }
+  
+  if (e.key.toLowerCase() === 't') {
+    e.preventDefault();
+    cycleTheme();
+  }
+  
+  if (e.key.toLowerCase() === 'm') {
+    e.preventDefault();
+    toggleMute();
+  }
+  
+  const onQuiz = document.querySelector('.view[data-view="quiz"]').classList.contains('active');
+  if (onQuiz && qans === null) {
+    const choices = ['a', 'b', 'c', 'd'];
+    const idx = choices.indexOf(e.key.toLowerCase());
+    if (idx !== -1) {
+      e.preventDefault();
+      answerQ(idx);
+    }
+  } else if (onQuiz && qans !== null && e.key === 'Enter') {
+    e.preventDefault();
+    nextQ();
+  }
+});
+
+/* === INITIALIZE EXTRA MODULES === */
+window.addEventListener('DOMContentLoaded', () => {
+  initParticles();
+  
+  // Set default volume and autoplay hooks
+  if (ambientPlayer) {
+    ambientPlayer.volume = 0.30;
+    startAmbient();
+  }
+
+  // Fallback autoplay enabler on first click/keyup
+  const enableAutoPlay = () => {
+    if (ambientPlaying && ambientPlayer && ambientPlayer.paused) {
+      startAmbient();
+    }
+    document.removeEventListener('click', enableAutoPlay);
+    document.removeEventListener('keydown', enableAutoPlay);
+  };
+  document.addEventListener('click', enableAutoPlay);
+  document.addEventListener('keydown', enableAutoPlay);
+  
+  document.querySelectorAll('.tab, .btn, .fbtn, .fc-chip, .seg, .reveal-btn').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      synth.playHover();
+    });
+  });
+  
+  recalculateMana();
+  
+  setTimeout(() => {
+    addLog("SYSTEM", "Splot Arkanów v2 załadowany pomyślnie.");
+    addLog("SYSTEM", "Nazwa operacyjna: Prawo Według Migłowa.");
+    addLog("SYNTH", "Syntetyzator Audio aktywny.");
+    addLog("AMBIENT", "Ambient jest włączony domyślnie. Głośność: 30%.");
+  }, 500);
+});
+
+</script>
+
+<!-- IMAGE ZOOM LIGHTBOX -->
+<div id="image-lightbox" class="lightbox-modal" onclick="closeLightbox()">
+  <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+  <img class="lightbox-content" id="lightbox-img">
+  <div id="lightbox-caption" class="lightbox-caption"></div>
+</div>
+
+<!-- TERMINAL LOGS -->
+<div class="terminal-logsCollapsed" id="term-toggle" onclick="toggleTerminal()">
+  <span class="term-title">◈ DIAGNOSTYKA SPLOTU</span>
+  <span class="term-status" id="term-status-led">ACTIVE</span>
+</div>
+<div class="terminal-panel" id="terminal-panel">
+  <div class="term-header">
+    <span class="term-title">◈ KONSOLA ASESORA LAW-LOG_v2</span>
+    <button class="term-close" onclick="toggleTerminal()">[Zwiń]</button>
+  </div>
+  <div class="term-body" id="term-body">
+    <!-- Dynamic logs -->
+  </div>
+</div>
+</body>
+
+</html>
